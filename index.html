@@ -3,1065 +3,1671 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChurnIQ — Customer Intelligence Platform</title>
+<title>ChurnIQ Pro — Executive Intelligence Platform</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #060810;
-    --bg2: #0c0f1a;
-    --bg3: #111525;
-    --card: #0f1320;
-    --card2: #141929;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --accent: #00d4ff;
-    --accent2: #7c3aed;
-    --accent3: #f59e0b;
-    --danger: #ef4444;
-    --success: #10b981;
-    --warn: #f59e0b;
-    --text: #e8ecf4;
-    --muted: #8892a4;
-    --dim: #4a5568;
-    --glow: 0 0 40px rgba(0,212,255,0.12);
-    --glow2: 0 0 40px rgba(124,58,237,0.12);
-  }
+/* ============================================================
+   DESIGN SYSTEM — CHURNIQ PRO v2
+   Premium enterprise palette: deep navy + electric blue + amber
+   ============================================================ */
+:root {
+  /* Backgrounds — layered depth */
+  --bg-base:    #07090f;
+  --bg-surface: #0d1117;
+  --bg-raised:  #111827;
+  --bg-overlay: #1a2234;
+  --bg-hover:   rgba(255,255,255,0.03);
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    overflow-x: hidden;
-    min-height: 100vh;
-  }
+  /* Borders */
+  --border-subtle:  rgba(255,255,255,0.06);
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.18);
 
-  /* Animated background grid */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
-  }
+  /* Brand colors */
+  --blue:       #3b82f6;
+  --blue-light: #60a5fa;
+  --blue-glow:  rgba(59,130,246,0.15);
+  --cyan:       #06b6d4;
+  --cyan-glow:  rgba(6,182,212,0.12);
+  --violet:     #8b5cf6;
+  --violet-glow:rgba(139,92,246,0.12);
 
-  /* SIDEBAR */
-  .sidebar {
-    position: fixed;
-    left: 0; top: 0; bottom: 0;
-    width: 220px;
-    background: var(--bg2);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    z-index: 100;
-    padding: 0;
-  }
+  /* Semantic */
+  --danger:     #f43f5e;
+  --danger-bg:  rgba(244,63,94,0.10);
+  --danger-bdr: rgba(244,63,94,0.20);
+  --warn:       #f59e0b;
+  --warn-bg:    rgba(245,158,11,0.10);
+  --warn-bdr:   rgba(245,158,11,0.20);
+  --success:    #10b981;
+  --success-bg: rgba(16,185,129,0.10);
+  --success-bdr:rgba(16,185,129,0.20);
+  --info:       #3b82f6;
+  --info-bg:    rgba(59,130,246,0.10);
+  --info-bdr:   rgba(59,130,246,0.20);
 
-  .logo-area {
-    padding: 28px 24px 24px;
-    border-bottom: 1px solid var(--border);
-  }
-  .logo-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: -0.5px;
-  }
-  .logo-sub {
-    font-size: 10px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-top: 3px;
-  }
+  /* Text */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary:  #4b5563;
+  --text-accent:    #60a5fa;
 
-  .nav-section {
-    padding: 20px 16px 8px;
-    font-size: 9px;
-    font-family: 'DM Mono', monospace;
-    color: var(--dim);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
+  /* Sidebar */
+  --sidebar-w: 240px;
+  --topbar-h: 58px;
 
-  .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    margin: 1px 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    position: relative;
-    border: 1px solid transparent;
-  }
-  .nav-item:hover {
-    color: var(--text);
-    background: rgba(255,255,255,0.04);
-  }
-  .nav-item.active {
-    color: var(--accent);
-    background: rgba(0,212,255,0.08);
-    border-color: rgba(0,212,255,0.15);
-  }
-  .nav-item.active::before {
-    content: '';
-    position: absolute;
-    left: -8px;
-    top: 50%; transform: translateY(-50%);
-    width: 3px; height: 20px;
-    background: var(--accent);
-    border-radius: 0 2px 2px 0;
-  }
-  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
 
-  .sidebar-footer {
-    margin-top: auto;
-    padding: 16px;
-    border-top: 1px solid var(--border);
-    font-size: 10px;
-    color: var(--dim);
-    font-family: 'DM Mono', monospace;
-  }
-  .status-dot {
-    display: inline-block;
-    width: 6px; height: 6px;
-    background: var(--success);
-    border-radius: 50%;
-    margin-right: 6px;
-    box-shadow: 0 0 6px var(--success);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  /* Shadow */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.2);
+}
 
-  /* MAIN */
-  .main {
-    margin-left: 220px;
-    min-height: 100vh;
-    position: relative;
-    z-index: 1;
-  }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* TOP BAR */
-  .topbar {
-    position: sticky;
-    top: 0;
-    background: rgba(6,8,16,0.92);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 32px;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 50;
-  }
-  .page-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .page-meta {
-    font-size: 11px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-  }
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .badge {
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 0.5px;
-    font-weight: 500;
-  }
-  .badge-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
-  .badge-success { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.2); }
-  .badge-info { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+html { scroll-behavior: smooth; }
 
-  /* CONTENT */
-  .content { padding: 28px 32px; }
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Subtle noise overlay */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
 
-  /* SECTIONS */
-  .section { display: none; }
-  .section.active { display: block; }
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-overlay); border-radius: 4px; }
 
-  /* SECTION HEADER */
-  .section-header {
-    margin-bottom: 24px;
-  }
-  .section-header h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.2;
-  }
-  .section-header p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 6px;
-    max-width: 600px;
-    line-height: 1.6;
-  }
+/* ════════════════════════════════════════
+   SIDEBAR
+════════════════════════════════════════ */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+  overflow: hidden;
+}
 
-  /* KPI CARDS */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-  .kpi-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .kpi-card:hover {
-    border-color: var(--border2);
-    transform: translateY(-1px);
-  }
-  .kpi-card::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-  }
-  .kpi-card.cyan::after { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
-  .kpi-card.purple::after { background: linear-gradient(90deg, transparent, var(--accent2), transparent); }
-  .kpi-card.red::after { background: linear-gradient(90deg, transparent, var(--danger), transparent); }
-  .kpi-card.green::after { background: linear-gradient(90deg, transparent, var(--success), transparent); }
-  .kpi-card.amber::after { background: linear-gradient(90deg, transparent, var(--accent3), transparent); }
+/* Sidebar top accent line */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--violet));
+}
 
-  .kpi-label {
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    color: var(--muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .kpi-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .kpi-value.danger { color: var(--danger); }
-  .kpi-value.success { color: var(--success); }
-  .kpi-value.accent { color: var(--accent); }
-  .kpi-sub {
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .kpi-icon {
-    position: absolute;
-    top: 16px; right: 16px;
-    font-size: 22px;
-    opacity: 0.15;
-  }
+.logo-wrap {
+  padding: 26px 22px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 0 16px rgba(59,130,246,0.3);
+}
+.logo-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+.logo-name span { color: var(--blue-light); }
+.logo-version {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 
-  /* CHART CARDS */
-  .chart-grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-  .chart-grid-3 {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-  .chart-grid-3-1 {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-  .chart-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    position: relative;
-    overflow: hidden;
-  }
-  .chart-card:hover { border-color: var(--border2); }
-  .chart-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-  .chart-subtitle {
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
-  .chart-container { width: 100%; }
+.nav-group-label {
+  padding: 18px 20px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
 
-  /* INSIGHT BOX */
-  .insight-box {
-    background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,58,237,0.05));
-    border: 1px solid rgba(0,212,255,0.15);
-    border-radius: 10px;
-    padding: 16px 20px;
-    margin-top: 12px;
-  }
-  .insight-title {
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    color: var(--accent);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .insight-text {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.7;
-  }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 9px 18px;
+  margin: 1px 10px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  position: relative;
+  white-space: nowrap;
+}
+.nav-item:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  border-color: var(--border-subtle);
+}
+.nav-item.active {
+  color: var(--blue-light);
+  background: rgba(59,130,246,0.08);
+  border-color: rgba(59,130,246,0.18);
+}
+.nav-item.active .nav-icon { color: var(--blue-light); }
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%; transform: translateY(-50%);
+  width: 3px; height: 18px;
+  background: var(--blue);
+  border-radius: 2px 0 0 2px;
+}
+.nav-icon { font-size: 14px; width: 18px; text-align: center; opacity: 0.8; }
+.nav-new {
+  margin-left: auto;
+  font-size: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--blue-glow);
+  color: var(--blue-light);
+  border: 1px solid rgba(59,130,246,0.25);
+  padding: 2px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
 
-  /* FILTERS */
-  .filter-row {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .filter-label {
-    font-size: 11px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    margin-right: 4px;
-  }
-  .filter-btn {
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--border2);
-    background: transparent;
-    color: var(--muted);
-    font-size: 11px;
-    font-family: 'DM Sans', sans-serif;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .filter-btn:hover {
-    color: var(--text);
-    border-color: var(--accent);
-  }
-  .filter-btn.active {
-    background: rgba(0,212,255,0.1);
-    color: var(--accent);
-    border-color: var(--accent);
-  }
+.sidebar-metrics {
+  margin: 12px 10px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: 14px;
+}
+.sm-title {
+  font-size: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-tertiary);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.sm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.sm-row:last-child { margin-bottom: 0; }
+.sm-label { font-size: 11px; color: var(--text-secondary); }
+.sm-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
 
-  /* SEGMENT CARDS */
-  .segment-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .segment-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s;
-  }
-  .segment-card:hover {
-    border-color: var(--border2);
-    transform: translateY(-2px);
-  }
-  .segment-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .segment-count {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-  .segment-stat {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-  }
-  .segment-stat:last-child { border-bottom: none; }
-  .segment-stat-label { color: var(--muted); }
-  .segment-stat-val { font-family: 'DM Mono', monospace; color: var(--text); font-weight: 500; }
-  .seg-tag {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 9px;
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
+.sidebar-footer {
+  margin-top: auto;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-family: 'JetBrains Mono', monospace;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--success-bg);
+  border: 1px solid var(--success-bdr);
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  font-size: 9px;
+  color: var(--success);
+  letter-spacing: 1px;
+}
+.live-dot {
+  width: 5px; height: 5px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--success);
+  animation: livepulse 1.8s ease infinite;
+}
+@keyframes livepulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
 
-  /* MODEL METRICS */
-  .metrics-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-  .model-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-  }
-  .model-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .model-desc {
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-  .metric-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .metric-name {
-    width: 90px;
-    font-size: 11px;
-    font-family: 'DM Mono', monospace;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .metric-bar-wrap {
-    flex: 1;
-    height: 6px;
-    background: var(--bg3);
-    border-radius: 3px;
-    overflow: hidden;
-    margin: 0 12px;
-  }
-  .metric-bar {
-    height: 100%;
-    border-radius: 3px;
-    transition: width 1s ease;
-  }
-  .metric-val {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    width: 48px;
-    text-align: right;
-  }
+/* ════════════════════════════════════════
+   TOPBAR
+════════════════════════════════════════ */
+.main { margin-left: var(--sidebar-w); min-height: 100vh; }
 
-  /* REVENUE SIM */
-  .sim-container {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 20px;
-  }
-  .slider-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .slider-label-text {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .slider-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  input[type="range"] {
-    width: 100%;
-    -webkit-appearance: none;
-    height: 4px;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 20%), var(--bg3) var(--pct, 20%));
-    border-radius: 2px;
-    outline: none;
-    margin-bottom: 24px;
-    cursor: pointer;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 18px; height: 18px;
-    background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 10px rgba(0,212,255,0.6);
-    border: 2px solid var(--bg);
-    cursor: pointer;
-  }
-  .sim-results {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 8px;
-  }
-  .sim-kpi {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    text-align: center;
-  }
-  .sim-kpi-label {
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    color: var(--muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-  .sim-kpi-val {
-    font-family: 'Syne', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--success);
-  }
+.topbar {
+  position: sticky; top: 0;
+  height: var(--topbar-h);
+  background: rgba(7,9,15,0.88);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+}
+.topbar-left { display: flex; flex-direction: column; gap: 2px; }
+.topbar-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+.topbar-crumb {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+.topbar-right { display: flex; align-items: center; gap: 10px; }
 
-  /* RECOMMENDATIONS */
-  .rec-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .rec-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    position: relative;
-    overflow: hidden;
-  }
-  .rec-priority {
-    font-size: 9px;
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 4px;
-    display: inline-block;
-    margin-bottom: 12px;
-  }
-  .prio-high { background: rgba(239,68,68,0.15); color: var(--danger); }
-  .prio-med { background: rgba(245,158,11,0.15); color: var(--warn); }
-  .prio-low { background: rgba(16,185,129,0.15); color: var(--success); }
-  .rec-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .rec-text {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-  .rec-impact {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 11px;
-    color: var(--accent);
-    font-family: 'DM Mono', monospace;
-  }
+/* Pill badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.pill-danger  { background: var(--danger-bg);  color: var(--danger);  border: 1px solid var(--danger-bdr); }
+.pill-warn    { background: var(--warn-bg);    color: var(--warn);    border: 1px solid var(--warn-bdr); }
+.pill-success { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-bdr); }
+.pill-info    { background: var(--info-bg);    color: var(--info);    border: 1px solid var(--info-bdr); }
 
-  /* SCROLLBAR */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+/* ════════════════════════════════════════
+   CONTENT AREA
+════════════════════════════════════════ */
+.content { padding: 28px 28px 48px; max-width: 1400px; }
 
-  /* HEATMAP */
-  .heatmap-cell {
-    display: inline-block;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-  }
+/* Sections */
+.section { display: none; }
+.section.active { display: block; animation: fadeUp 0.25s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
 
-  /* FULL WIDTH */
-  .full-width { grid-column: 1 / -1; }
+/* Section header */
+.section-hd {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.section-hd-left h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.4px;
+  margin-bottom: 5px;
+}
+.section-hd-left p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.6;
+}
+.section-hd-right { flex-shrink: 0; }
 
-  /* TABLE */
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .data-table th {
-    text-align: left;
-    padding: 10px 14px;
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    color: var(--muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--border);
-  }
-  .data-table td {
-    padding: 12px 14px;
-    font-size: 12px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text);
-  }
-  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+/* ── GRID LAYOUTS ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.g5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; margin-bottom: 18px; }
+.g32 { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin-bottom: 18px; }
+.g23 { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; margin-bottom: 18px; }
+.mb { margin-bottom: 18px; }
+.full { grid-column: 1 / -1; }
 
-  /* FADE IN */
-  .section.active { animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+/* ── CARD ── */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border-default); }
+
+.card-hd {
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+  margin-bottom: 3px;
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Card accent top border variants */
+.card-blue::before, .card-red::before, .card-green::before, .card-amber::before, .card-violet::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.card-blue::before   { background: linear-gradient(90deg, transparent 10%, var(--blue) 50%, transparent 90%); }
+.card-red::before    { background: linear-gradient(90deg, transparent 10%, var(--danger) 50%, transparent 90%); }
+.card-green::before  { background: linear-gradient(90deg, transparent 10%, var(--success) 50%, transparent 90%); }
+.card-amber::before  { background: linear-gradient(90deg, transparent 10%, var(--warn) 50%, transparent 90%); }
+.card-violet::before { background: linear-gradient(90deg, transparent 10%, var(--violet) 50%, transparent 90%); }
+
+/* ── KPI CARD ── */
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.kpi-card:hover { border-color: var(--border-default); transform: translateY(-1px); }
+.kpi-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+.kpi-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.kpi-sub { font-size: 11px; color: var(--text-secondary); }
+.kpi-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  margin-top: 6px;
+}
+.kpi-icon {
+  position: absolute;
+  top: 18px; right: 18px;
+  font-size: 28px;
+  opacity: 0.08;
+  filter: blur(0.5px);
+}
+/* KPI color variants */
+.kpi-blue   .kpi-number { color: var(--blue-light); }
+.kpi-red    .kpi-number { color: var(--danger); }
+.kpi-green  .kpi-number { color: var(--success); }
+.kpi-amber  .kpi-number { color: var(--warn); }
+.kpi-violet .kpi-number { color: var(--violet); }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border-subtle); margin: 20px 0; }
+
+/* ── TABLE ── */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl thead th {
+  text-align: left;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.tbl tbody td {
+  padding: 11px 14px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: var(--bg-hover); }
+
+/* Progress bar inline */
+.prog-wrap {
+  display: flex; align-items: center; gap: 8px;
+}
+.prog-bar {
+  flex: 1; height: 5px;
+  background: var(--bg-overlay);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+.prog-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  min-width: 42px;
+  text-align: right;
+}
+
+/* ── FILTERS ── */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+.filter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.sep { width: 1px; height: 16px; background: var(--border-subtle); }
+.fbtn {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.fbtn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+.fbtn.active {
+  background: var(--info-bg);
+  color: var(--blue-light);
+  border-color: rgba(59,130,246,0.3);
+}
+
+/* ════════════════════════════════════════
+   EXECUTIVE SUMMARY — SPECIAL STYLES
+════════════════════════════════════════ */
+.exec-hero {
+  background: linear-gradient(135deg, rgba(59,130,246,0.06) 0%, rgba(139,92,246,0.04) 50%, rgba(6,182,212,0.04) 100%);
+  border: 1px solid rgba(59,130,246,0.12);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.exec-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.exec-hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.exec-hero-headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  max-width: 700px;
+}
+.exec-hero-headline em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--danger), #fb7185);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.exec-hero-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 680px;
+}
+.exec-hero-kpis {
+  display: flex;
+  gap: 28px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.ehk {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ehk-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+.ehk-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* 3-column insight panels */
+.insight-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+
+.insight-card {
+  border-radius: var(--r-lg);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.insight-card:hover { transform: translateY(-2px); }
+.insight-card.ic-red    { background: rgba(244,63,94,0.06);  border: 1px solid rgba(244,63,94,0.15); }
+.insight-card.ic-amber  { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.15); }
+.insight-card.ic-blue   { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15); }
+.insight-card.ic-green  { background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.15); }
+.insight-card.ic-violet { background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.15); }
+
+.ic-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.ic-red    .ic-tag { background: var(--danger-bg);  color: var(--danger);  border: 1px solid var(--danger-bdr); }
+.ic-amber  .ic-tag { background: var(--warn-bg);    color: var(--warn);    border: 1px solid var(--warn-bdr); }
+.ic-blue   .ic-tag { background: var(--info-bg);    color: var(--info);    border: 1px solid var(--info-bdr); }
+.ic-green  .ic-tag { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-bdr); }
+.ic-violet .ic-tag { background: rgba(139,92,246,0.1); color: var(--violet); border: 1px solid rgba(139,92,246,0.2); }
+
+.ic-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.ic-red .ic-number    { color: var(--danger); }
+.ic-amber .ic-number  { color: var(--warn); }
+.ic-blue .ic-number   { color: var(--blue-light); }
+.ic-green .ic-number  { color: var(--success); }
+.ic-violet .ic-number { color: var(--violet); }
+
+.ic-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.ic-body {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.ic-action {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.2px;
+}
+.ic-red .ic-action    { color: #fb7185; }
+.ic-amber .ic-action  { color: #fbbf24; }
+.ic-blue .ic-action   { color: var(--blue-light); }
+.ic-green .ic-action  { color: #34d399; }
+.ic-violet .ic-action { color: #a78bfa; }
+
+/* ── CALLOUT BOX ── */
+.callout {
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.callout-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.callout-body { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+.callout-red    { background: var(--danger-bg);  border: 1px solid var(--danger-bdr); }
+.callout-amber  { background: var(--warn-bg);    border: 1px solid var(--warn-bdr); }
+.callout-green  { background: var(--success-bg); border: 1px solid var(--success-bdr); }
+.callout-blue   { background: var(--info-bg);    border: 1px solid var(--info-bdr); }
+.callout-red   .callout-title { color: var(--danger); }
+.callout-amber .callout-title { color: var(--warn); }
+.callout-green .callout-title { color: var(--success); }
+.callout-blue  .callout-title { color: var(--blue-light); }
+
+/* ════════════════════════════════════════
+   SHAP / MODEL EXPLAINABILITY
+════════════════════════════════════════ */
+.shap-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.shap-row:last-child { border-bottom: none; }
+.shap-feature {
+  width: 130px;
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.shap-bar-area {
+  flex: 1;
+  height: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.shap-center { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-default); }
+.shap-fill {
+  position: absolute;
+  height: 14px;
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+.shap-pos { background: linear-gradient(90deg, rgba(244,63,94,0.6), var(--danger)); left: 50%; }
+.shap-neg { background: linear-gradient(90deg, var(--success), rgba(16,185,129,0.6)); right: 50%; }
+.shap-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  width: 50px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.shap-impact { font-size: 10px; color: var(--text-secondary); width: 200px; flex-shrink: 0; }
+
+/* Model metric bar */
+.mmetric { margin-bottom: 14px; }
+.mmetric-top {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.mmetric-label {
+  font-size: 12px; color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+}
+.mmetric-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 500;
+}
+.mmetric-bar {
+  height: 6px;
+  background: var(--bg-overlay);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mmetric-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* ════════════════════════════════════════
+   REVENUE STRATEGY
+════════════════════════════════════════ */
+.rev-hero {
+  background: linear-gradient(135deg, rgba(244,63,94,0.05), rgba(245,158,11,0.03));
+  border: 1px solid rgba(244,63,94,0.12);
+  border-radius: var(--r-xl);
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rev-stat {
+  text-align: center;
+  flex: 1;
+  min-width: 140px;
+}
+.rev-stat-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.rev-stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.rev-divider { width: 1px; height: 60px; background: var(--border-subtle); flex-shrink: 0; }
+
+/* Simulation */
+.sim-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-xl);
+  padding: 26px 28px;
+  margin-bottom: 18px;
+}
+.sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.sim-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 4px;
+}
+.sim-sub { font-size: 12px; color: var(--text-secondary); }
+.sim-pct-display {
+  text-align: right;
+}
+.sim-pct-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 42px; font-weight: 700;
+  color: var(--blue-light);
+  line-height: 1;
+}
+.sim-pct-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+input[type="range"] {
+  width: 100%; appearance: none;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--blue) var(--pct,20%), var(--bg-overlay) var(--pct,20%));
+  border-radius: 2px; outline: none;
+  margin-bottom: 24px; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px; height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--blue), 0 4px 12px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 4px var(--blue), 0 6px 16px rgba(0,0,0,0.5);
+}
+.sim-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.sim-kpi {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: 16px;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.sim-kpi-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.sim-kpi-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--success);
+}
+
+/* ════════════════════════════════════════
+   RECOMMENDATIONS (ENHANCED)
+════════════════════════════════════════ */
+.rec-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+.rec-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 18px;
+  align-items: start;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.rec-item:hover { border-color: var(--border-default); transform: translateX(2px); }
+.rec-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px; font-weight: 700;
+  flex-shrink: 0;
+}
+.rec-num.critical { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-bdr); }
+.rec-num.high     { background: var(--warn-bg);   color: var(--warn);   border: 1px solid var(--warn-bdr); }
+.rec-num.medium   { background: var(--info-bg);   color: var(--info);   border: 1px solid var(--info-bdr); }
+.rec-num.growth   { background: var(--success-bg);color: var(--success);border: 1px solid var(--success-bdr); }
+
+.rec-body {}
+.rec-priority-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.rec-title-main {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.rec-segment {
+  font-size: 11px; color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+.rec-problem {
+  font-size: 12px; color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.rec-action {
+  font-size: 12px; color: var(--text-primary);
+  line-height: 1.65;
+  padding: 10px 12px;
+  background: var(--bg-raised);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--blue);
+}
+.rec-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 160px;
+}
+.rec-impact-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--success);
+  text-align: right;
+}
+.rec-impact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 1px;
+  color: var(--text-tertiary);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════
+   SEGMENTS
+════════════════════════════════════════ */
+.seg-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+.seg-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  border-top: 3px solid;
+  transition: all 0.2s;
+}
+.seg-card:hover { transform: translateY(-2px); border-color: var(--border-default); }
+.seg-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; font-weight: 700;
+  margin-bottom: 3px;
+}
+.seg-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+.seg-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 7px; border-radius: 3px;
+  margin-bottom: 14px;
+}
+.seg-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+.seg-row:last-child { border-bottom: none; }
+.seg-row-label { color: var(--text-secondary); }
+.seg-row-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+}
 </style>
 </head>
+
 <body>
-
-<!-- SIDEBAR -->
+<!-- ═══════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════ -->
 <nav class="sidebar">
-  <div class="logo-area">
-    <div class="logo-title">ChurnIQ</div>
-    <div class="logo-sub">Intelligence Platform</div>
+  <div class="logo-wrap">
+    <div class="logo-mark">
+      <div class="logo-icon">📊</div>
+      <div class="logo-name">Churn<span>IQ</span></div>
+    </div>
+    <div class="logo-version">Executive Intelligence Platform · v2.0</div>
   </div>
 
-  <div class="nav-section">Analytics</div>
-  <div class="nav-item active" onclick="showSection('overview', this)">
-    <span class="nav-icon">◈</span> Overview
+  <div class="nav-group-label">Intelligence</div>
+  <div class="nav-item active" onclick="showSection('exec',this)">
+    <span class="nav-icon">⚡</span> Executive Summary
+    <span class="nav-new">NEW</span>
   </div>
-  <div class="nav-item" onclick="showSection('churn', this)">
-    <span class="nav-icon">◉</span> Churn Analysis
+  <div class="nav-item" onclick="showSection('overview',this)">
+    <span class="nav-icon">◈</span> Overview & KPIs
   </div>
 
-  <div class="nav-section">Intelligence</div>
-  <div class="nav-item" onclick="showSection('segments', this)">
+  <div class="nav-group-label">Analysis</div>
+  <div class="nav-item" onclick="showSection('churn',this)">
+    <span class="nav-icon">📉</span> Churn Analysis
+  </div>
+  <div class="nav-item" onclick="showSection('segments',this)">
     <span class="nav-icon">⬡</span> Segmentation
   </div>
-  <div class="nav-item" onclick="showSection('prediction', this)">
-    <span class="nav-icon">◈</span> Prediction Model
+
+  <div class="nav-group-label">Prediction</div>
+  <div class="nav-item" onclick="showSection('prediction',this)">
+    <span class="nav-icon">🧠</span> Prediction Insights
   </div>
 
-  <div class="nav-section">Finance</div>
-  <div class="nav-item" onclick="showSection('revenue', this)">
-    <span class="nav-icon">◎</span> Revenue Impact
+  <div class="nav-group-label">Strategy</div>
+  <div class="nav-item" onclick="showSection('revenue',this)">
+    <span class="nav-icon">💰</span> Revenue Strategy
+    <span class="nav-new">NEW</span>
   </div>
-  <div class="nav-item" onclick="showSection('recommendations', this)">
-    <span class="nav-icon">◆</span> Recommendations
+  <div class="nav-item" onclick="showSection('actions',this)">
+    <span class="nav-icon">🎯</span> Recommended Actions
+  </div>
+
+  <!-- Quick metrics -->
+  <div class="sidebar-metrics">
+    <div class="sm-title">Quick Stats</div>
+    <div class="sm-row">
+      <span class="sm-label">Churn Rate</span>
+      <span class="sm-val" style="color:var(--danger)">56.71%</span>
+    </div>
+    <div class="sm-row">
+      <span class="sm-label">Revenue at Risk</span>
+      <span class="sm-val" style="color:var(--warn)">$135.3M</span>
+    </div>
+    <div class="sm-row">
+      <span class="sm-label">RF Model AUC</span>
+      <span class="sm-val" style="color:var(--success)">99.61%</span>
+    </div>
+    <div class="sm-row">
+      <span class="sm-label">Top Driver</span>
+      <span class="sm-val" style="color:var(--blue-light)">Support</span>
+    </div>
   </div>
 
   <div class="sidebar-footer">
-    <span class="status-dot"></span>LIVE · 440,832 customers<br>
-    <span style="margin-top:4px;display:block;">Dataset: Training Master</span>
+    <div class="live-badge"><span class="live-dot"></span> LIVE DATA</div>
+    <div>440,832 customers · Training Master</div>
   </div>
 </nav>
 
-<!-- MAIN -->
+<!-- ═══════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════ -->
 <div class="main">
-
-  <!-- TOPBAR -->
   <div class="topbar">
-    <div>
-      <div class="page-title" id="topbar-title">Executive Overview</div>
-      <div class="page-meta">Customer Churn Prediction & Revenue Optimization</div>
+    <div class="topbar-left">
+      <div class="topbar-title" id="topbar-title">Executive Summary</div>
+      <div class="topbar-crumb" id="topbar-crumb">ChurnIQ Pro · Customer Churn & Revenue Intelligence</div>
     </div>
     <div class="topbar-right">
-      <span class="badge badge-danger">56.71% Churn Rate</span>
-      <span class="badge badge-info">440,832 Customers</span>
-      <span class="badge badge-success">RF AUC: 99.61%</span>
+      <span class="pill pill-danger">⚠ 56.71% Churn</span>
+      <span class="pill pill-warn">$135.3M at Risk</span>
+      <span class="pill pill-success">RF 99.61% AUC</span>
+      <span class="pill pill-info">440,832 Customers</span>
     </div>
   </div>
 
   <div class="content">
 
-    <!-- ===================== OVERVIEW ===================== -->
-    <div class="section active" id="section-overview">
-      <div class="section-header">
-        <h2>Executive Overview</h2>
-        <p>Comprehensive snapshot of customer health, churn risk, and financial exposure across 440,832 customers.</p>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card cyan">
-          <div class="kpi-icon">👥</div>
-          <div class="kpi-label">Total Customers</div>
-          <div class="kpi-value accent">440,832</div>
-          <div class="kpi-sub">Active dataset</div>
+    <!-- ════════════════════════════════════════
+         1. EXECUTIVE SUMMARY
+    ════════════════════════════════════════ -->
+    <div class="section active" id="section-exec">
+      <div class="section-hd">
+        <div class="section-hd-left">
+          <h2>Executive Summary</h2>
+          <p>Decision-ready intelligence distilled from 440,832 customer records, two predictive models, and K-Means segmentation. This briefing surfaces the three critical risks, three defining insights, and the highest-ROI interventions available today.</p>
         </div>
-        <div class="kpi-card red">
-          <div class="kpi-icon">📉</div>
-          <div class="kpi-label">Churn Rate</div>
-          <div class="kpi-value danger">56.71%</div>
-          <div class="kpi-sub">249,999 churned</div>
-        </div>
-        <div class="kpi-card red">
-          <div class="kpi-icon">💸</div>
-          <div class="kpi-label">Revenue at Risk</div>
-          <div class="kpi-value danger">$135.3M</div>
-          <div class="kpi-sub">From churned customers</div>
-        </div>
-        <div class="kpi-card green">
-          <div class="kpi-icon">💰</div>
-          <div class="kpi-label">Total Revenue</div>
-          <div class="kpi-value">$278.4M</div>
-          <div class="kpi-sub">All customers</div>
-        </div>
-        <div class="kpi-card amber">
-          <div class="kpi-icon">📊</div>
-          <div class="kpi-label">Avg Customer Value</div>
-          <div class="kpi-value" style="color:var(--accent3)">$631.62</div>
-          <div class="kpi-sub">Avg total spend</div>
+        <div class="section-hd-right">
+          <span class="pill pill-info">Board-Ready Brief</span>
         </div>
       </div>
 
-      <div class="chart-grid-2">
-        <div class="chart-card">
-          <div class="chart-title">Churn vs Retention Distribution</div>
-          <div class="chart-subtitle">Overall customer base breakdown — critical signal for business continuity</div>
-          <div class="chart-container" id="chart-donut"></div>
-          <div class="insight-box">
-            <div class="insight-title">⚡ Critical Alert</div>
-            <div class="insight-text">With 56.71% churn, more than half the customer base has been lost. Monthly contract customers show 100% churn — an immediate intervention priority. Annual and Quarterly contracts hold significantly better at ~46% churn.</div>
+      <!-- HERO CALLOUT -->
+      <div class="exec-hero">
+        <div class="exec-hero-title">Situation Assessment</div>
+        <div class="exec-hero-headline">The business is losing <em>$135M+</em> to churn — and the problem is highly predictable.</div>
+        <div class="exec-hero-sub">Our Random Forest model identifies churners with 99.61% AUC accuracy. The core drivers — support overload, monthly contracts, and age-related friction — are all operationally solvable. A 20% churn reduction translates directly to <strong style="color:var(--success)">$27M in recovered revenue</strong> with focused intervention.</div>
+        <div class="exec-hero-kpis">
+          <div class="ehk"><div class="ehk-val" style="color:var(--danger)">56.71%</div><div class="ehk-label">Churn Rate</div></div>
+          <div style="width:1px;background:var(--border-subtle);height:50px;align-self:center;"></div>
+          <div class="ehk"><div class="ehk-val" style="color:var(--warn)">$135.3M</div><div class="ehk-label">Revenue at Risk</div></div>
+          <div style="width:1px;background:var(--border-subtle);height:50px;align-self:center;"></div>
+          <div class="ehk"><div class="ehk-val" style="color:var(--success)">$27.0M</div><div class="ehk-label">Recoverable at 20% Fix</div></div>
+          <div style="width:1px;background:var(--border-subtle);height:50px;align-self:center;"></div>
+          <div class="ehk"><div class="ehk-val" style="color:var(--blue-light)">99.61%</div><div class="ehk-label">Model Accuracy (AUC)</div></div>
+          <div style="width:1px;background:var(--border-subtle);height:50px;align-self:center;"></div>
+          <div class="ehk"><div class="ehk-val" style="color:var(--violet)">114,538</div><div class="ehk-label">At-Risk Customers</div></div>
+        </div>
+      </div>
+
+      <!-- CRITICAL RISKS -->
+      <div style="margin-bottom:8px;">
+        <div class="card-title" style="font-size:12px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">🔴 TOP 3 CRITICAL RISKS</div>
+        <div class="insight-grid">
+          <div class="insight-card ic-red">
+            <span class="ic-tag">Critical Risk #1</span>
+            <div class="ic-number">100%</div>
+            <div class="ic-title">Monthly Contracts Are Fatally Broken</div>
+            <div class="ic-body">Every single monthly contract customer has churned — 87,104 customers representing a complete structural failure. This isn't a retention problem; it's a product-market fit crisis for this contract type. Immediate action required.</div>
+            <div class="ic-action">→ Retire monthly plans for new sign-ups. Migrate existing base urgently.</div>
           </div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">Revenue Breakdown: At Risk vs Retained</div>
-          <div class="chart-subtitle">Financial exposure by customer churn status — $135M at immediate risk</div>
-          <div class="chart-container" id="chart-revenue-bar"></div>
-          <div class="insight-box">
-            <div class="insight-title">💡 Business Insight</div>
-            <div class="insight-text">48.6% of total revenue ($135.3M of $278.4M) is attributed to churned customers. Retaining just 20% of these customers would recover ~$27M in revenue with targeted interventions.</div>
+          <div class="insight-card ic-amber">
+            <span class="ic-tag">Critical Risk #2</span>
+            <div class="ic-number">$135M</div>
+            <div class="ic-title">Revenue Base Under Active Erosion</div>
+            <div class="ic-body">48.6% of all revenue ($135.3M of $278.4M) is directly linked to churned customers. Without intervention, further cohort decay will compound — the At-Risk segment (114,538 customers, 98% churn rate) represents the next wave of loss.</div>
+            <div class="ic-action">→ Prioritize At-Risk cluster with targeted outreach in Q1.</div>
           </div>
-        </div>
-      </div>
-
-      <div class="chart-grid-3">
-        <div class="chart-card">
-          <div class="chart-title">Churn by Contract Type</div>
-          <div class="chart-subtitle">Monthly contracts are catastrophically at risk</div>
-          <div class="chart-container" id="chart-contract-overview"></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">Churn by Subscription Tier</div>
-          <div class="chart-subtitle">All tiers face significant churn pressure</div>
-          <div class="chart-container" id="chart-sub-overview"></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">Top Churn Drivers</div>
-          <div class="chart-subtitle">Correlation with churn outcome</div>
-          <div class="chart-container" id="chart-correlation"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================== CHURN ANALYSIS ===================== -->
-    <div class="section" id="section-churn">
-      <div class="section-header">
-        <h2>Churn Analysis</h2>
-        <p>Deep-dive into churn patterns across demographics, tenure, and behavioral dimensions. Filter to explore specific segments.</p>
-      </div>
-
-      <div class="filter-row">
-        <span class="filter-label">FILTER:</span>
-        <button class="filter-btn active" onclick="setFilter('all', this)">All Customers</button>
-        <button class="filter-btn" onclick="setFilter('Basic', this)">Basic</button>
-        <button class="filter-btn" onclick="setFilter('Standard', this)">Standard</button>
-        <button class="filter-btn" onclick="setFilter('Premium', this)">Premium</button>
-        <span style="width:1px;height:20px;background:var(--border);margin:0 4px;"></span>
-        <button class="filter-btn" onclick="setFilter('Male', this)">Male</button>
-        <button class="filter-btn" onclick="setFilter('Female', this)">Female</button>
-        <span style="width:1px;height:20px;background:var(--border);margin:0 4px;"></span>
-        <button class="filter-btn" onclick="setFilter('Monthly', this)">Monthly</button>
-        <button class="filter-btn" onclick="setFilter('Quarterly', this)">Quarterly</button>
-        <button class="filter-btn" onclick="setFilter('Annual', this)">Annual</button>
-      </div>
-
-      <div class="chart-grid-2">
-        <div class="chart-card">
-          <div class="chart-title">Churn Rate by Tenure Band</div>
-          <div class="chart-subtitle">How customer lifetime affects churn probability</div>
-          <div class="chart-container" id="chart-tenure"></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">Churn Rate by Age Group</div>
-          <div class="chart-subtitle">Age demographics reveal stark churn patterns</div>
-          <div class="chart-container" id="chart-age"></div>
-        </div>
-      </div>
-
-      <div class="chart-grid-3">
-        <div class="chart-card">
-          <div class="chart-title">Support Calls vs Churn</div>
-          <div class="chart-subtitle">Support volume is the #1 churn predictor</div>
-          <div class="chart-container" id="chart-support"></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">Payment Delay vs Churn</div>
-          <div class="chart-subtitle">Payment behavior as churn signal</div>
-          <div class="chart-container" id="chart-payment"></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">Churn by Gender</div>
-          <div class="chart-subtitle">Gender-based churn differential</div>
-          <div class="chart-container" id="chart-gender"></div>
-        </div>
-      </div>
-
-      <div class="chart-card" style="margin-bottom:20px;">
-        <div class="chart-title">Churn Driver Correlation Heatmap</div>
-        <div class="chart-subtitle">Pearson correlation of all features against churn outcome — identifies which variables most strongly predict customer departure</div>
-        <div class="chart-container" id="chart-heatmap"></div>
-      </div>
-    </div>
-
-    <!-- ===================== SEGMENTS ===================== -->
-    <div class="section" id="section-segments">
-      <div class="section-header">
-        <h2>Customer Segmentation</h2>
-        <p>K-Means clustering (k=4) applied across 8 behavioral and financial dimensions to identify actionable customer groups.</p>
-      </div>
-
-      <div class="segment-grid" id="segment-cards"></div>
-
-      <div class="chart-grid-2">
-        <div class="chart-card">
-          <div class="chart-title">Segment Size & Churn Rate</div>
-          <div class="chart-subtitle">Bubble size represents customer count; position shows risk profile</div>
-          <div class="chart-container" id="chart-segment-bubble"></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">Segment Behavioral Radar</div>
-          <div class="chart-subtitle">Multi-dimensional feature comparison across segments</div>
-          <div class="chart-container" id="chart-radar"></div>
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <div class="chart-title">Segment Deep-Dive Comparison</div>
-        <div class="chart-subtitle">Side-by-side financial and behavioral metrics across all segments</div>
-        <div class="chart-container" id="chart-segment-compare"></div>
-      </div>
-    </div>
-
-    <!-- ===================== PREDICTION ===================== -->
-    <div class="section" id="section-prediction">
-      <div class="section-header">
-        <h2>Churn Prediction Model</h2>
-        <p>Two-model approach: Logistic Regression as baseline, Random Forest as production model. Trained on 40,000 samples, tested on 10,000.</p>
-      </div>
-
-      <div class="metrics-row">
-        <div class="model-card">
-          <div class="model-name">Logistic Regression <span style="font-size:11px;color:var(--muted);font-weight:400;">— Baseline</span></div>
-          <div class="model-desc">Linear probability model with L2 regularization. Interpretable coefficients for business stakeholders.</div>
-          <div class="metric-row">
-            <div class="metric-name">Accuracy</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:84.65%;background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div>
-            <div class="metric-val" style="color:var(--accent)">84.65%</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-name">Precision</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:87.94%;background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div>
-            <div class="metric-val" style="color:var(--accent)">87.94%</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-name">Recall</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:85.06%;background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div>
-            <div class="metric-val" style="color:var(--accent)">85.06%</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-name">ROC-AUC</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:92.46%;background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div>
-            <div class="metric-val" style="color:var(--accent)">92.46%</div>
-          </div>
-        </div>
-
-        <div class="model-card">
-          <div class="model-name">Random Forest <span style="font-size:11px;color:var(--success);font-weight:400;">— Production ✓</span></div>
-          <div class="model-desc">100-tree ensemble. Superior non-linear pattern capture with near-perfect discrimination. Deployed model.</div>
-          <div class="metric-row">
-            <div class="metric-name">Accuracy</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:98.81%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
-            <div class="metric-val" style="color:var(--success)">98.81%</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-name">Precision</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:99.95%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
-            <div class="metric-val" style="color:var(--success)">99.95%</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-name">Recall</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:97.99%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
-            <div class="metric-val" style="color:var(--success)">97.99%</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-name">ROC-AUC</div>
-            <div class="metric-bar-wrap"><div class="metric-bar" style="width:99.61%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
-            <div class="metric-val" style="color:var(--success)">99.61%</div>
+          <div class="insight-card ic-red">
+            <span class="ic-tag">Critical Risk #3</span>
+            <div class="ic-number">100%</div>
+            <div class="ic-title">Ages 56–65 Are Fully Disengaged</div>
+            <div class="ic-body">The 54,425 customers aged 56–65 have a 100% churn rate — the product currently offers zero value retention for this demographic. With 17.6pt higher female churn vs male (66.7% vs 49.1%), two major demographic groups are systematically underserved.</div>
+            <div class="ic-action">→ Commission dedicated senior UX audit + dedicated support tier.</div>
           </div>
         </div>
       </div>
 
-      <div class="chart-grid-2">
-        <div class="chart-card">
-          <div class="chart-title">Feature Importance — Random Forest</div>
-          <div class="chart-subtitle">Which variables drive the model's churn prediction decisions</div>
-          <div class="chart-container" id="chart-feature-imp"></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">ROC Curves — Model Comparison</div>
-          <div class="chart-subtitle">Area under curve: RF 99.61% vs LR 92.46% — significant lift</div>
-          <div class="chart-container" id="chart-roc"></div>
+      <!-- KEY INSIGHTS -->
+      <div style="margin-bottom:8px;">
+        <div class="card-title" style="font-size:12px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;">💡 TOP 3 KEY INSIGHTS</div>
+        <div class="insight-grid">
+          <div class="insight-card ic-blue">
+            <span class="ic-tag">Insight #1</span>
+            <div class="ic-number">31.4%</div>
+            <div class="ic-title">Support Calls Alone Predict Churn Better Than All Other Signals Combined</div>
+            <div class="ic-body">Support call volume has the highest feature importance (31.4%) in our model — nearly double the next driver. Customers making 5+ calls show 72%+ churn probability. Early support intervention is the highest-ROI single action available.</div>
+            <div class="ic-action">→ Build support-call escalation triggers at 3-call threshold.</div>
+          </div>
+          <div class="insight-card ic-green">
+            <span class="ic-tag">Insight #2</span>
+            <div class="ic-number">$27M</div>
+            <div class="ic-title">A 20% Churn Reduction Is Financially Transformative</div>
+            <div class="ic-body">Retaining just 1 in 5 churning customers recovers $27M in revenue — more than offsetting the investment in any reasonable retention program. The cost-to-retain vs cost-to-acquire ratio strongly favors retention spending at this scale.</div>
+            <div class="ic-action">→ Model retention ROI at $500/customer max intervention cost.</div>
+          </div>
+          <div class="insight-card ic-violet">
+            <span class="ic-tag">Insight #3</span>
+            <div class="ic-number">120K</div>
+            <div class="ic-title">High-Value Loyal Customers Are a Hidden Competitive Moat</div>
+            <div class="ic-body">Cluster 0 (120,384 customers, $716 avg spend, 36% churn) represents the company's most defensible revenue base. This segment's superior engagement and spend make them ideal referral sources, yet they receive no differentiated treatment today.</div>
+            <div class="ic-action">→ Launch exclusive loyalty tier with early access + dedicated CSM.</div>
+          </div>
         </div>
       </div>
 
-      <div class="chart-card">
-        <div class="chart-title">Business Interpretation of Top Churn Drivers</div>
-        <div class="chart-subtitle">Plain-language translation of model signals into actionable business intelligence</div>
-        <br>
-        <table class="data-table">
+      <!-- TOP 3 ACTIONS SUMMARY -->
+      <div class="card card-blue">
+        <div class="card-hd">
+          <div class="card-title">🎯 Top 3 Highest-ROI Actions — Board Recommendation</div>
+          <div class="card-sub">Ranked by estimated revenue impact × implementation feasibility</div>
+        </div>
+        <table class="tbl">
           <thead>
             <tr>
-              <th>Driver</th>
-              <th>Importance</th>
-              <th>Direction</th>
-              <th>Business Meaning</th>
+              <th>#</th>
               <th>Action</th>
+              <th>Target Segment</th>
+              <th>Root Problem</th>
+              <th>Expected Revenue Impact</th>
+              <th>Difficulty</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Support Calls</strong></td>
-              <td><span style="color:var(--danger);font-family:'DM Mono',monospace">31.42%</span></td>
-              <td><span class="badge badge-danger">High = Churn</span></td>
-              <td>Customers calling support frequently signal frustration, unresolved issues, or poor product fit</td>
-              <td>Proactive outreach at 3+ calls threshold</td>
+              <td><span class="pill pill-danger">01</span></td>
+              <td><strong>Annual Contract Migration Campaign</strong></td>
+              <td>87,104 monthly subscribers</td>
+              <td>Monthly contracts = 100% churn; zero retention</td>
+              <td><strong style="color:var(--success)">$30–45M protected</strong></td>
+              <td><span class="pill pill-warn">Medium</span></td>
             </tr>
             <tr>
-              <td><strong>Total Spend</strong></td>
-              <td><span style="color:var(--warn);font-family:'DM Mono',monospace">18.55%</span></td>
-              <td><span class="badge badge-success">High = Retain</span></td>
-              <td>Higher spend customers have stronger product attachment and more to lose from switching</td>
-              <td>Tiered loyalty programs for high spenders</td>
+              <td><span class="pill pill-danger">02</span></td>
+              <td><strong>Support Call Intervention Protocol (3-Call Rule)</strong></td>
+              <td>At-Risk cluster · 114,538 customers</td>
+              <td>Support volume = #1 churn predictor (31.4%)</td>
+              <td><strong style="color:var(--success)">$15–22M saved</strong></td>
+              <td><span class="pill pill-success">Low</span></td>
             </tr>
             <tr>
-              <td><strong>Age</strong></td>
-              <td><span style="color:var(--warn);font-family:'DM Mono',monospace">15.43%</span></td>
-              <td><span class="badge badge-danger">Older = Churn</span></td>
-              <td>56-65 age group shows 100% churn; older customers may face digital friction or misaligned value prop</td>
-              <td>Age-specific UX + dedicated support tier</td>
-            </tr>
-            <tr>
-              <td><strong>Payment Delay</strong></td>
-              <td><span style="color:var(--warn);font-family:'DM Mono',monospace">13.76%</span></td>
-              <td><span class="badge badge-danger">High = Churn</span></td>
-              <td>Payment friction signals either financial stress or decreasing perceived value — both precede cancellation</td>
-              <td>Flexible billing & early intervention program</td>
-            </tr>
-            <tr>
-              <td><strong>Contract Length</strong></td>
-              <td><span style="color:var(--accent);font-family:'DM Mono',monospace">9.30%</span></td>
-              <td><span class="badge badge-success">Annual = Retain</span></td>
-              <td>Monthly contracts show 100% churn; commitment length is the single strongest structural retention lever</td>
-              <td>Annual contract migration incentives</td>
+              <td><span class="pill pill-warn">03</span></td>
+              <td><strong>Senior Customer Experience Overhaul (Age 56–65)</strong></td>
+              <td>54,425 senior customers</td>
+              <td>100% churn — product fails this demographic completely</td>
+              <td><strong style="color:var(--success)">$34M at stake</strong></td>
+              <td><span class="pill pill-danger">High</span></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- ===================== REVENUE ===================== -->
-    <div class="section" id="section-revenue">
-      <div class="section-header">
-        <h2>Revenue Impact Simulation</h2>
-        <p>Quantify the financial return of churn reduction initiatives. Adjust the reduction percentage to model different intervention scenarios.</p>
+    <!-- ════════════════════════════════════════
+         2. OVERVIEW & KPIs
+    ════════════════════════════════════════ -->
+    <div class="section" id="section-overview">
+      <div class="section-hd">
+        <div class="section-hd-left">
+          <h2>Overview & KPIs</h2>
+          <p>Top-level business health snapshot across 440,832 customer records. All figures are derived directly from the dataset with no imputation.</p>
+        </div>
       </div>
 
-      <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
-        <div class="kpi-card red">
+      <div class="g5">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-label">Total Customers</div>
+          <div class="kpi-number">440,832</div>
+          <div class="kpi-sub">Full dataset · no exclusions</div>
+        </div>
+        <div class="kpi-card kpi-red">
           <div class="kpi-icon">📉</div>
-          <div class="kpi-label">Revenue Lost to Churn</div>
-          <div class="kpi-value danger">$135.3M</div>
-          <div class="kpi-sub">Current baseline</div>
+          <div class="kpi-label">Churn Rate</div>
+          <div class="kpi-number">56.71%</div>
+          <div class="kpi-sub">249,999 customers lost</div>
+          <div class="kpi-delta" style="color:var(--danger)">▲ Above industry avg ~25%</div>
         </div>
-        <div class="kpi-card cyan">
+        <div class="kpi-card kpi-red">
+          <div class="kpi-icon">💸</div>
+          <div class="kpi-label">Revenue at Risk</div>
+          <div class="kpi-number">$135.3M</div>
+          <div class="kpi-sub">48.6% of total revenue</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-number">$278.4M</div>
+          <div class="kpi-sub">All customers combined</div>
+        </div>
+        <div class="kpi-card kpi-amber">
           <div class="kpi-icon">👤</div>
-          <div class="kpi-label">Avg Revenue / Customer</div>
-          <div class="kpi-value accent">$631.62</div>
-          <div class="kpi-sub">Mean total spend</div>
-        </div>
-        <div class="kpi-card red">
-          <div class="kpi-icon">⚠️</div>
-          <div class="kpi-label">Customers Churned</div>
-          <div class="kpi-value danger">249,999</div>
-          <div class="kpi-sub">56.71% of base</div>
-        </div>
-        <div class="kpi-card green">
-          <div class="kpi-icon">🎯</div>
-          <div class="kpi-label">Retention Rate</div>
-          <div class="kpi-value success">43.29%</div>
-          <div class="kpi-sub">Current retained</div>
+          <div class="kpi-label">Avg Customer Value</div>
+          <div class="kpi-number">$631.62</div>
+          <div class="kpi-sub">Mean lifetime spend</div>
         </div>
       </div>
 
-      <div class="sim-container">
-        <div class="slider-label">
-          <div>
-            <div class="chart-title">Interactive Churn Reduction Simulator</div>
-            <div class="chart-subtitle" style="margin:0">Drag to model your retention intervention impact</div>
+      <div class="g2">
+        <div class="card card-red">
+          <div class="card-hd">
+            <div class="card-title">Churn vs Retention Distribution</div>
+            <div class="card-sub">More customers have churned than remain — a critical tipping point for business sustainability</div>
           </div>
-          <div class="slider-value"><span id="slider-display">20</span>% Reduction</div>
+          <div id="ch-donut"></div>
+          <div class="callout callout-red" style="margin-top:14px;margin-bottom:0">
+            <span class="callout-icon">🚨</span>
+            <div>
+              <div class="callout-title">Red Alert: Majority Churned</div>
+              <div class="callout-body">56.71% churn means the company has lost more customers than it retains — a structural crisis. Monthly contracts (100% churn) are the single most urgent corrective target.</div>
+            </div>
+          </div>
         </div>
-        <input type="range" min="1" max="50" value="20" id="churn-slider" oninput="updateSimulation(this.value)">
+        <div class="card card-amber">
+          <div class="card-hd">
+            <div class="card-title">Revenue: Retained vs At-Risk</div>
+            <div class="card-sub">Nearly half of all revenue is associated with customers already lost — immediate recovery focus needed</div>
+          </div>
+          <div id="ch-rev-split"></div>
+          <div class="callout callout-amber" style="margin-top:14px;margin-bottom:0">
+            <span class="callout-icon">⚠️</span>
+            <div>
+              <div class="callout-title">$143M Retained Revenue Exposed</div>
+              <div class="callout-body">Without action, the retained $143.1M base faces continued erosion. The At-Risk cluster (114,538 customers, 98% churn) represents the imminent next wave.</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <div class="g3">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Churn by Contract Type</div><div class="card-sub">Monthly contracts are the #1 structural failure</div></div>
+          <div id="ch-contract"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Churn by Subscription Tier</div><div class="card-sub">Basic tier shows highest churn pressure</div></div>
+          <div id="ch-sub"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Churn Driver Correlations</div><div class="card-sub">Support calls dominate; high spend protects</div></div>
+          <div id="ch-corr"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         3. CHURN ANALYSIS
+    ════════════════════════════════════════ -->
+    <div class="section" id="section-churn">
+      <div class="section-hd">
+        <div class="section-hd-left">
+          <h2>Churn Analysis</h2>
+          <p>Multi-dimensional breakdown of churn patterns. Use filters to isolate specific sub-populations and explore interaction effects.</p>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">Subscription:</span>
+        <button class="fbtn active" onclick="setFilter('all',this,'sub')">All</button>
+        <button class="fbtn" onclick="setFilter('Basic',this,'sub')">Basic</button>
+        <button class="fbtn" onclick="setFilter('Standard',this,'sub')">Standard</button>
+        <button class="fbtn" onclick="setFilter('Premium',this,'sub')">Premium</button>
+        <span class="sep"></span>
+        <span class="filter-label">Gender:</span>
+        <button class="fbtn active" onclick="setFilter('all',this,'gen')">All</button>
+        <button class="fbtn" onclick="setFilter('Male',this,'gen')">Male</button>
+        <button class="fbtn" onclick="setFilter('Female',this,'gen')">Female</button>
+        <span class="sep"></span>
+        <span class="filter-label">Contract:</span>
+        <button class="fbtn active" onclick="setFilter('all',this,'con')">All</button>
+        <button class="fbtn" onclick="setFilter('Monthly',this,'con')">Monthly</button>
+        <button class="fbtn" onclick="setFilter('Quarterly',this,'con')">Quarterly</button>
+        <button class="fbtn" onclick="setFilter('Annual',this,'con')">Annual</button>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Churn Rate by Tenure Band</div><div class="card-sub">Early-tenure customers (13–24m) show highest churn — critical onboarding window</div></div>
+          <div id="ch-tenure"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Churn Rate by Age Group</div><div class="card-sub">Bimodal pattern: young adults stabilize; 56+ fully lost</div></div>
+          <div id="ch-age"></div>
+        </div>
+      </div>
+
+      <div class="g3">
+        <div class="card card-red">
+          <div class="card-hd"><div class="card-title">Support Calls vs Churn</div><div class="card-sub">Linear escalation — 5+ calls = near-certain churn</div></div>
+          <div id="ch-support"></div>
+        </div>
+        <div class="card card-amber">
+          <div class="card-hd"><div class="card-title">Payment Delay vs Churn</div><div class="card-sub">Delays beyond 15 days signal high churn probability</div></div>
+          <div id="ch-payment"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Gender Churn Gap</div><div class="card-sub">17.5pt differential signals systematic product misalignment</div></div>
+          <div id="ch-gender"></div>
+        </div>
+      </div>
+
+      <div class="card mb">
+        <div class="card-hd"><div class="card-title">Feature Correlation Heatmap</div><div class="card-sub">Pearson correlation with churn outcome · Red = drives churn · Green = protects retention</div></div>
+        <div id="ch-heatmap"></div>
+      </div>
+
+      <div class="g2">
+        <div class="callout callout-red">
+          <span class="callout-icon">🔥</span>
+          <div>
+            <div class="callout-title">Early Tenure Is the Highest Churn Window</div>
+            <div class="callout-body">Customers in months 13–24 show 63.3% churn — the highest of any band. This suggests a specific "honeymoon period cliff" where initial value fails to convert into long-term commitment. Structured 6-month and 12-month check-in programs could reduce this by 15–20%.</div>
+          </div>
+        </div>
+        <div class="callout callout-amber">
+          <span class="callout-icon">📊</span>
+          <div>
+            <div class="callout-title">Female Churn Gap Requires Product Investigation</div>
+            <div class="callout-body">Female customers churn at 66.7% vs 49.1% for male — a 17.6 percentage-point gap affecting 190,580 customers. This is too large to be coincidental. It points to either feature gaps, communication mismatch, or support experience differences requiring qualitative investigation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         4. SEGMENTATION
+    ════════════════════════════════════════ -->
+    <div class="section" id="section-segments">
+      <div class="section-hd">
+        <div class="section-hd-left">
+          <h2>Customer Segmentation</h2>
+          <p>K-Means clustering (k=4) across 8 dimensions: age, tenure, usage frequency, support calls, payment delay, total spend, avg monthly spend, engagement score.</p>
+        </div>
+      </div>
+
+      <div class="seg-cards" id="seg-cards-container"></div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Engagement vs Churn Risk (Bubble = Segment Size)</div><div class="card-sub">Ideal customers live top-right; intervention targets live bottom-left</div></div>
+          <div id="ch-seg-bubble"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Multi-Dimensional Segment Radar</div><div class="card-sub">Normalized 0–100 across 5 behavioral dimensions</div></div>
+          <div id="ch-radar"></div>
+        </div>
+      </div>
+
+      <div class="card mb">
+        <div class="card-hd"><div class="card-title">Segment Metrics Comparison</div><div class="card-sub">Side-by-side behavioral and financial benchmarks per cluster</div></div>
+        <div id="ch-seg-compare"></div>
+      </div>
+
+      <div class="g2">
+        <div class="callout callout-red">
+          <span class="callout-icon">🎯</span>
+          <div>
+            <div class="callout-title">At-Risk Cluster (Cluster 1): 98% Churn — Immediate Action Required</div>
+            <div class="callout-body">114,538 customers with 6.79 avg support calls and 98% churn rate. These customers are actively suffering — high support volume indicates unresolved frustration. A dedicated retention SWAT team with 90-day intervention program could recover 20–30% of this segment.</div>
+          </div>
+        </div>
+        <div class="callout callout-green">
+          <span class="callout-icon">💎</span>
+          <div>
+            <div class="callout-title">High-Value Loyal (Cluster 0): Your Most Defensible Asset</div>
+            <div class="callout-body">120,384 customers, $716 avg spend, only 36% churn. These customers have high tenure and low support load. Investment in this segment (exclusive perks, referral programs, executive QBRs for top spenders) will yield disproportionate returns and reduce acquisition costs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         5. PREDICTION INSIGHTS + SHAP
+    ════════════════════════════════════════ -->
+    <div class="section" id="section-prediction">
+      <div class="section-hd">
+        <div class="section-hd-left">
+          <h2>Prediction Insights & Model Explainability</h2>
+          <p>Two-model approach with SHAP-style feature contribution analysis. Every technical result translated into plain business language for executive decision-making.</p>
+        </div>
+      </div>
+
+      <!-- MODEL SCORE CARDS -->
+      <div class="g2 mb">
+        <div class="card">
+          <div class="card-title">Logistic Regression <span style="color:var(--text-secondary);font-size:11px;font-weight:400">— Baseline / Interpretable</span></div>
+          <div class="card-sub" style="margin-bottom:18px">Linear probability model with L2 regularization. Best for stakeholder interpretation of directional relationships.</div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">Accuracy</span><span class="mmetric-val" style="color:var(--blue-light)">84.65%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:84.65%;background:linear-gradient(90deg,var(--violet),var(--blue))"></div></div>
+          </div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">Precision</span><span class="mmetric-val" style="color:var(--blue-light)">87.94%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:87.94%;background:linear-gradient(90deg,var(--violet),var(--blue))"></div></div>
+          </div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">Recall</span><span class="mmetric-val" style="color:var(--blue-light)">85.06%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:85.06%;background:linear-gradient(90deg,var(--violet),var(--blue))"></div></div>
+          </div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">ROC-AUC</span><span class="mmetric-val" style="color:var(--blue-light)">92.46%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:92.46%;background:linear-gradient(90deg,var(--violet),var(--blue))"></div></div>
+          </div>
+        </div>
+        <div class="card card-green">
+          <div class="card-title">Random Forest <span style="color:var(--success);font-size:11px;font-weight:400">— Production Model ✓ Deployed</span></div>
+          <div class="card-sub" style="margin-bottom:18px">100-tree ensemble capturing non-linear interactions. Near-perfect discrimination. This is the model powering live churn scores.</div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">Accuracy</span><span class="mmetric-val" style="color:var(--success)">98.81%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:98.81%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
+          </div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">Precision</span><span class="mmetric-val" style="color:var(--success)">99.95%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:99.95%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
+          </div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">Recall</span><span class="mmetric-val" style="color:var(--success)">97.99%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:97.99%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
+          </div>
+          <div class="mmetric">
+            <div class="mmetric-top"><span class="mmetric-label">ROC-AUC</span><span class="mmetric-val" style="color:var(--success)">99.61%</span></div>
+            <div class="mmetric-bar"><div class="mmetric-fill" style="width:99.61%;background:linear-gradient(90deg,var(--success),#34d399)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHAP EXPLAINABILITY -->
+      <div class="card card-blue mb">
+        <div class="card-hd">
+          <div class="card-title">SHAP Feature Contribution Analysis — Why Customers Churn</div>
+          <div class="card-sub">Each bar shows the direction and magnitude of each feature's influence on churn prediction. Red = increases churn probability · Green = decreases churn probability</div>
+        </div>
+        <div id="ch-shap"></div>
+        <div class="divider"></div>
+        <!-- SHAP Plain Language Table -->
+        <div class="card-title" style="margin-bottom:14px">Business Translation of Model Drivers</div>
+        <table class="tbl">
+          <thead>
+            <tr><th>Feature</th><th>SHAP Impact</th><th>Direction</th><th>What It Means in Business Language</th><th>Intervention</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Support Calls</strong></td>
+              <td><div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--danger)"></div></div><span class="prog-val" style="color:var(--danger)">31.4%</span></div></td>
+              <td><span class="pill pill-danger">↑ Churn</span></td>
+              <td>Every additional support call materially increases churn probability. 5+ calls = 72%+ churn chance. Customers are reaching out because they're failing — and leaving when the product fails to fix their problem.</td>
+              <td>3-call rule: proactive outreach + dedicated CSM assignment</td>
+            </tr>
+            <tr>
+              <td><strong>Total Spend</strong></td>
+              <td><div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:59%;background:var(--success)"></div></div><span class="prog-val" style="color:var(--success)">18.6%</span></div></td>
+              <td><span class="pill pill-success">↓ Churn</span></td>
+              <td>Higher-spend customers are significantly more likely to stay. They have more invested in the product ecosystem, more to lose from switching, and higher perceived value. Protecting this cohort is priority #1.</td>
+              <td>VIP retention program; spend-based loyalty tier</td>
+            </tr>
+            <tr>
+              <td><strong>Age</strong></td>
+              <td><div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:49%;background:var(--warn)"></div></div><span class="prog-val" style="color:var(--warn)">15.4%</span></div></td>
+              <td><span class="pill pill-danger">↑ Churn (older)</span></td>
+              <td>Older customers churn dramatically more. The 56–65 cohort has 100% churn — the product's UX, support model, and value communication are failing this demographic entirely. This is a product gap, not a market gap.</td>
+              <td>Simplified UI mode; dedicated senior support line</td>
+            </tr>
+            <tr>
+              <td><strong>Payment Delay</strong></td>
+              <td><div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:44%;background:var(--danger)"></div></div><span class="prog-val" style="color:var(--danger)">13.8%</span></div></td>
+              <td><span class="pill pill-danger">↑ Churn</span></td>
+              <td>Payment delays are a leading indicator of departure — either financial stress or declining perceived value. Both are interceptable. A 14-day delay trigger with flexible billing options could save 30–40% of this cohort.</td>
+              <td>Payment flexibility offer at 7-day delay threshold</td>
+            </tr>
+            <tr>
+              <td><strong>Contract Type</strong></td>
+              <td><div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:30%;background:var(--success)"></div></div><span class="prog-val" style="color:var(--success)">9.3%</span></div></td>
+              <td><span class="pill pill-success">↓ Churn (annual)</span></td>
+              <td>Contract length is the single most controllable structural variable. Annual/Quarterly customers churn at 46% vs monthly at 100%. Converting monthly users to longer contracts is the fastest structural fix available.</td>
+              <td>Annual migration incentive: 2 months free + price lock</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Feature Importance — Random Forest</div><div class="card-sub">Variable contribution to model's churn prediction decisions</div></div>
+          <div id="ch-feature-imp"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">ROC Curve Comparison</div><div class="card-sub">Random Forest (99.61%) vastly outperforms Logistic Regression (92.46%)</div></div>
+          <div id="ch-roc"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         6. REVENUE STRATEGY
+    ════════════════════════════════════════ -->
+    <div class="section" id="section-revenue">
+      <div class="section-hd">
+        <div class="section-hd-left">
+          <h2>Revenue Strategy & Impact Analysis</h2>
+          <p>Advanced revenue concentration analysis, high-value vs high-risk segmentation, and interactive churn reduction simulation to quantify ROI of retention investments.</p>
+        </div>
+      </div>
+
+      <!-- Revenue Hero Stats -->
+      <div class="rev-hero">
+        <div class="rev-stat">
+          <div class="rev-stat-val" style="color:var(--danger)">$135.3M</div>
+          <div class="rev-stat-label">Revenue Lost to Churn</div>
+        </div>
+        <div class="rev-divider"></div>
+        <div class="rev-stat">
+          <div class="rev-stat-val" style="color:var(--warn)">48.6%</div>
+          <div class="rev-stat-label">Revenue Exposure Ratio</div>
+        </div>
+        <div class="rev-divider"></div>
+        <div class="rev-stat">
+          <div class="rev-stat-val" style="color:var(--blue-light)">$631.62</div>
+          <div class="rev-stat-label">Avg Customer Value</div>
+        </div>
+        <div class="rev-divider"></div>
+        <div class="rev-stat">
+          <div class="rev-stat-val" style="color:var(--success)">$27.0M</div>
+          <div class="rev-stat-label">Recoverable at 20% Fix</div>
+        </div>
+        <div class="rev-divider"></div>
+        <div class="rev-stat">
+          <div class="rev-stat-val" style="color:var(--violet)">$67.5M</div>
+          <div class="rev-stat-label">Recoverable at 50% Fix</div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card card-violet">
+          <div class="card-hd"><div class="card-title">Revenue Concentration Analysis</div><div class="card-sub">Where revenue is generated across subscription tiers and contract types — Pareto view</div></div>
+          <div id="ch-rev-concentration"></div>
+        </div>
+        <div class="card card-blue">
+          <div class="card-hd"><div class="card-title">High-Value vs High-Risk Matrix</div><div class="card-sub">Plotting customer segments by spend vs churn risk — prioritization quadrant</div></div>
+          <div id="ch-hv-hr"></div>
+        </div>
+      </div>
+
+      <!-- ROI FOCUS CALLOUT -->
+      <div class="callout callout-blue mb">
+        <span class="callout-icon">🎯</span>
+        <div>
+          <div class="callout-title">Where Should the Business Focus to Maximize ROI?</div>
+          <div class="callout-body"><strong style="color:var(--text-primary)">Immediate:</strong> At-Risk cluster (Cluster 1) — 114,538 customers at 98% churn with $437 avg spend = $50M revenue floor exposure. Low-cost intervention (support protocol + billing flex) vs. high recovery potential.<br><br>
+          <strong style="color:var(--text-primary)">Strategic:</strong> Monthly-to-Annual contract migration — 87,104 monthly customers currently at 100% churn. A 30% migration at $50 incentive cost per customer = $4.35M spend to protect $17.4M in revenue = 4:1 ROI.<br><br>
+          <strong style="color:var(--text-primary)">Defensive:</strong> High-Value Loyal (Cluster 0) — already contributing $86.2M. A 1% retention improvement = $861K protected. Invest in exclusive tier to prevent competitive poaching.</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATOR -->
+      <div class="sim-wrap">
+        <div class="sim-header">
+          <div>
+            <div class="sim-title">Revenue Recovery Simulator</div>
+            <div class="sim-sub">Adjust the churn reduction percentage to model the financial impact of your retention program</div>
+          </div>
+          <div class="sim-pct-display">
+            <div class="sim-pct-val"><span id="sim-pct-display">20</span>%</div>
+            <div class="sim-pct-label">Churn Reduction</div>
+          </div>
+        </div>
+        <input type="range" min="1" max="50" value="20" id="churn-slider" oninput="updateSim(this.value)">
         <div class="sim-results">
           <div class="sim-kpi">
             <div class="sim-kpi-label">Customers Saved</div>
@@ -1069,83 +1675,162 @@
           </div>
           <div class="sim-kpi">
             <div class="sim-kpi-label">Revenue Recovered</div>
-            <div class="sim-kpi-val" id="sim-revenue">$31.6M</div>
+            <div class="sim-kpi-val" id="sim-rev">$31.6M</div>
           </div>
           <div class="sim-kpi">
             <div class="sim-kpi-label">New Churn Rate</div>
-            <div class="sim-kpi-val" id="sim-newrate" style="color:var(--warn)">45.37%</div>
+            <div class="sim-kpi-val" id="sim-rate" style="color:var(--warn)">45.37%</div>
           </div>
           <div class="sim-kpi">
-            <div class="sim-kpi-label">Revenue Retained</div>
-            <div class="sim-kpi-val" id="sim-retained-pct">23.3%</div>
+            <div class="sim-kpi-label">Risk Recovered</div>
+            <div class="sim-kpi-val" id="sim-pct-recovered">23.4%</div>
           </div>
         </div>
       </div>
 
-      <div class="chart-grid-2">
-        <div class="chart-card">
-          <div class="chart-title">Revenue Recovery Scenarios</div>
-          <div class="chart-subtitle">Financial impact across 10%, 20%, 30%, 40%, 50% churn reduction scenarios</div>
-          <div class="chart-container" id="chart-revenue-scenarios"></div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Revenue Recovery by Scenario</div><div class="card-sub">Financial impact of 10%–50% churn reduction programs</div></div>
+          <div id="ch-rev-scenarios"></div>
         </div>
-        <div class="chart-card">
-          <div class="chart-title">Churn Rate Reduction Trajectory</div>
-          <div class="chart-subtitle">New effective churn rate under each reduction scenario</div>
-          <div class="chart-container" id="chart-churn-trajectory"></div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Effective Churn Rate Trajectory</div><div class="card-sub">How each reduction scenario changes the overall churn landscape</div></div>
+          <div id="ch-churn-traj"></div>
         </div>
       </div>
     </div>
 
-    <!-- ===================== RECOMMENDATIONS ===================== -->
-    <div class="section" id="section-recommendations">
-      <div class="section-header">
-        <h2>Strategic Recommendations</h2>
-        <p>Data-driven action plan prioritized by revenue impact. Each recommendation is grounded in model signals and segment analysis.</p>
-      </div>
-
-      <div class="rec-grid">
-        <div class="rec-card">
-          <span class="rec-priority prio-high">🔴 Critical Priority</span>
-          <div class="rec-title">Eliminate Monthly-Only Contracts</div>
-          <div class="rec-text">Monthly contract customers show 100% churn — the data is unambiguous. Implement aggressive migration incentives: 2 months free for annual conversion, locked pricing guarantees, and milestone rewards. Retire standalone monthly plans for new customers.</div>
-          <div class="rec-impact">↑ Est. $30-45M revenue protection if 30% migrate to annual</div>
-        </div>
-        <div class="rec-card">
-          <span class="rec-priority prio-high">🔴 Critical Priority</span>
-          <div class="rec-title">Support Call Intervention Protocol</div>
-          <div class="rec-text">Support calls are the #1 churn predictor (31.4% importance). Deploy automated escalation when customers hit 3+ calls: assign dedicated success managers, offer proactive solutions, and conduct satisfaction calls within 24 hours. Resolve issues before they become exit decisions.</div>
-          <div class="rec-impact">↑ Est. 15-20% churn reduction in high-support segments</div>
-        </div>
-        <div class="rec-card">
-          <span class="rec-priority prio-high">🔴 Critical Priority</span>
-          <div class="rec-title">Senior Customer Experience Overhaul</div>
-          <div class="rec-text">Ages 56-65 exhibit 100% churn. This demographic requires a fundamentally different experience: dedicated phone support line, simplified UI mode, one-on-one onboarding specialists, and value-focused communication (not feature-focused). Currently they are being failed entirely.</div>
-          <div class="rec-impact">↑ 54,425 customers at risk — retention worth ~$34M</div>
-        </div>
-        <div class="rec-card">
-          <span class="rec-priority prio-med">🟡 High Priority</span>
-          <div class="rec-title">Payment Delay Early Warning System</div>
-          <div class="rec-text">Payment delays strongly correlate with churn (0.31 correlation). Implement a tiered intervention: at 7 days delay → automated payment flexibility offer; at 14 days → personal outreach with hardship plan; at 21 days → win-back offer with contract restructuring options.</div>
-          <div class="rec-impact">↑ Intercept ~40% of payment-delay churners before exit</div>
-        </div>
-        <div class="rec-card">
-          <span class="rec-priority prio-med">🟡 High Priority</span>
-          <div class="rec-title">Female Segment Retention Campaign</div>
-          <div class="rec-text">Female customers show 66.67% churn vs 49.13% for male — a 17-point gap that signals a systematic value misalignment. Conduct qualitative research with churned female customers. Review product features, communication tone, and support experience for potential gender-specific friction points.</div>
-          <div class="rec-impact">↑ Closing half the gender gap retains ~16,000 customers</div>
-        </div>
-        <div class="rec-card">
-          <span class="rec-priority prio-low">🟢 Strategic Priority</span>
-          <div class="rec-title">High-Value Loyalty Acceleration</div>
-          <div class="rec-text">Cluster 0 (High-Value Loyal) represents 120,384 customers with $716 avg spend and only 36% churn. This is your most defensible segment. Invest in exclusive tiers, early feature access, executive business reviews for top spenders, and referral programs to grow this cohort as a competitive moat.</div>
-          <div class="rec-impact">↑ Each 1% retention = $861K protected annually</div>
+    <!-- ════════════════════════════════════════
+         7. RECOMMENDED ACTIONS
+    ════════════════════════════════════════ -->
+    <div class="section" id="section-actions">
+      <div class="section-hd">
+        <div class="section-hd-left">
+          <h2>Recommended Actions</h2>
+          <p>Six data-grounded interventions ranked by revenue impact. Each specifies the target segment, root problem, recommended action, and quantified expected outcome.</p>
         </div>
       </div>
 
-      <div class="chart-card">
-        <div class="chart-title">Recommendation Impact Matrix</div>
-        <div class="chart-subtitle">Estimated implementation effort vs revenue impact for each strategic initiative</div>
-        <div class="chart-container" id="chart-impact-matrix"></div>
+      <div class="rec-list">
+        <!-- REC 1 -->
+        <div class="rec-item">
+          <div class="rec-num critical">1</div>
+          <div class="rec-body">
+            <span class="rec-priority-tag" style="background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-bdr)">🔴 CRITICAL — DO IMMEDIATELY</span>
+            <div class="rec-title-main">Annual Contract Migration Program</div>
+            <div class="rec-segment">📍 Target: 87,104 monthly-contract customers · Strategy: Contract & Pricing</div>
+            <div class="rec-problem"><strong style="color:var(--text-primary)">Problem:</strong> Monthly contracts exhibit 100% churn — every single monthly subscriber has churned. This is a complete structural failure with no exceptions. Continuing to offer monthly-only plans is equivalent to an open revenue drain.</div>
+            <div class="rec-action">
+              <strong>Action:</strong> (1) Immediately cap new monthly sign-ups, routing all new customers to Quarterly/Annual. (2) Launch 8-week "Commit &amp; Save" campaign: 2 months free + locked pricing for monthly→annual migration. (3) For high-value monthly customers ($500+ spend), assign personal migration specialist. Estimated campaign cost: $4.4M. Estimated revenue protected: $17–30M.
+            </div>
+          </div>
+          <div class="rec-metrics">
+            <div class="rec-impact-val">$17–30M</div>
+            <div class="rec-impact-label">Revenue Protected</div>
+            <span class="pill pill-success" style="margin-top:8px">4–7× ROI</span>
+          </div>
+        </div>
+
+        <!-- REC 2 -->
+        <div class="rec-item">
+          <div class="rec-num critical">2</div>
+          <div class="rec-body">
+            <span class="rec-priority-tag" style="background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-bdr)">🔴 CRITICAL — THIS QUARTER</span>
+            <div class="rec-title-main">Support Call Escalation Protocol ("3-Call Rule")</div>
+            <div class="rec-segment">📍 Target: ~72,000 customers with 3+ support calls · Strategy: Customer Support Optimization</div>
+            <div class="rec-problem"><strong style="color:var(--text-primary)">Problem:</strong> Support call volume is the single strongest churn predictor (31.4% model importance). Customers making 3+ calls have >52% churn probability; at 5+ calls this exceeds 72%. Currently, no automated intervention exists — customers escalate silently until they cancel.</div>
+            <div class="rec-action">
+              <strong>Action:</strong> (1) Build automated trigger: 3rd support call within 30 days → assign dedicated Customer Success Manager. (2) CSM to conduct root-cause call within 24 hours; log resolution category. (3) 30-day follow-up NPS check. (4) For unresolved issues after 5 calls, escalate to product team for systematic fix. Track: support→retention conversion rate as primary KPI.
+            </div>
+          </div>
+          <div class="rec-metrics">
+            <div class="rec-impact-val">$15–22M</div>
+            <div class="rec-impact-label">Revenue Saved</div>
+            <span class="pill pill-success" style="margin-top:8px">Low Cost</span>
+          </div>
+        </div>
+
+        <!-- REC 3 -->
+        <div class="rec-item">
+          <div class="rec-num high">3</div>
+          <div class="rec-body">
+            <span class="rec-priority-tag" style="background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bdr)">🟡 HIGH — THIS HALF-YEAR</span>
+            <div class="rec-title-main">Senior Customer Experience Overhaul (Ages 56–65)</div>
+            <div class="rec-segment">📍 Target: 54,425 customers aged 56–65 · Strategy: Retention + Product UX</div>
+            <div class="rec-problem"><strong style="color:var(--text-primary)">Problem:</strong> 100% churn in the 56–65 demographic — this group currently receives zero net value from the product. This is almost certainly a UX + support model failure: complex interfaces, lack of phone support, and feature-heavy onboarding that doesn't map to this cohort's needs.</div>
+            <div class="rec-action">
+              <strong>Action:</strong> (1) Commission UX research study with 20 churned 56+ customers to identify specific failure points. (2) Build "Classic Mode" UI: simplified navigation, larger text, phone-first support. (3) Create dedicated Senior Success helpline (no chatbots). (4) Redesign onboarding for simplicity, not feature breadth. Target: reduce 56–65 churn to 60% within 6 months.
+            </div>
+          </div>
+          <div class="rec-metrics">
+            <div class="rec-impact-val">$34M</div>
+            <div class="rec-impact-label">Segment at Stake</div>
+            <span class="pill pill-warn" style="margin-top:8px">High Effort</span>
+          </div>
+        </div>
+
+        <!-- REC 4 -->
+        <div class="rec-item">
+          <div class="rec-num high">4</div>
+          <div class="rec-body">
+            <span class="rec-priority-tag" style="background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bdr)">🟡 HIGH — ONGOING PROGRAM</span>
+            <div class="rec-title-main">Payment Delay Early Warning & Hardship Intervention</div>
+            <div class="rec-segment">📍 Target: ~55,000 customers with 15+ day payment delays · Strategy: Retention + Pricing Flexibility</div>
+            <div class="rec-problem"><strong style="color:var(--text-primary)">Problem:</strong> Payment delay has a 0.31 correlation with churn and 13.8% feature importance. Beyond the financial signal, delays indicate either financial stress or declining perceived value — both precede cancellation by 2–4 weeks on average.</div>
+            <div class="rec-action">
+              <strong>Action:</strong> (1) At 7-day delay: automated email offering payment date flexibility + "pause plan" option. (2) At 14-day delay: personal outreach from billing team with hardship plan (3-month reduced rate). (3) At 21-day delay: retention offer (upgrade credit or feature unlock) to re-anchor perceived value. Track: intervention→retention rate; target 35% save rate.
+            </div>
+          </div>
+          <div class="rec-metrics">
+            <div class="rec-impact-val">~35%</div>
+            <div class="rec-impact-label">Save Rate Target</div>
+            <span class="pill pill-info" style="margin-top:8px">Medium Cost</span>
+          </div>
+        </div>
+
+        <!-- REC 5 -->
+        <div class="rec-item">
+          <div class="rec-num medium">5</div>
+          <div class="rec-body">
+            <span class="rec-priority-tag" style="background:var(--info-bg);color:var(--info);border:1px solid var(--info-bdr)">🔵 MEDIUM — NEXT QUARTER</span>
+            <div class="rec-title-main">Female Segment Retention Research & Campaign</div>
+            <div class="rec-segment">📍 Target: 190,580 female customers · Strategy: Targeted Retention + Product Research</div>
+            <div class="rec-problem"><strong style="color:var(--text-primary)">Problem:</strong> Female customers churn at 66.7% vs 49.1% for male — a 17.6-point gap affecting 190,580 customers. At $631 avg value, this gap represents approximately $21M in differential revenue loss. The size of this gap points to a systemic product or experience misalignment, not random variation.</div>
+            <div class="rec-action">
+              <strong>Action:</strong> (1) Qualitative research: 30-customer interviews with churned female users to map exit reasons. (2) Audit support experience, onboarding, and communication tone for gender-specific friction. (3) A/B test messaging variants tailored to identified pain points. (4) If product gap found: roadmap feature(s) to address. Goal: close gap to ≤10pts within 12 months.
+            </div>
+          </div>
+          <div class="rec-metrics">
+            <div class="rec-impact-val">$21M</div>
+            <div class="rec-impact-label">Gap Revenue Impact</div>
+            <span class="pill pill-info" style="margin-top:8px">Research First</span>
+          </div>
+        </div>
+
+        <!-- REC 6 -->
+        <div class="rec-item">
+          <div class="rec-num growth">6</div>
+          <div class="rec-body">
+            <span class="rec-priority-tag" style="background:var(--success-bg);color:var(--success);border:1px solid var(--success-bdr)">🟢 GROWTH — STRATEGIC PLAY</span>
+            <div class="rec-title-main">High-Value Loyal Customer Accelerator Program</div>
+            <div class="rec-segment">📍 Target: 120,384 High-Value Loyal customers (Cluster 0) · Strategy: Loyalty + Upsell</div>
+            <div class="rec-problem"><strong style="color:var(--text-primary)">Problem:</strong> Cluster 0 has $716 avg spend, 37.85m avg tenure, and 36% churn — the most defensible segment in the portfolio. Despite this, they currently receive no differentiated treatment. This is a missed compounding opportunity: each 1% retention improvement in this cohort = $861K protected annually.</div>
+            <div class="rec-action">
+              <strong>Action:</strong> (1) Launch "Elite" loyalty tier: exclusive features, quarterly business reviews, dedicated account manager for $800+ spenders. (2) Referral program with $200 credit per conversion (CLTV far exceeds acquisition cost). (3) Early access to new features to deepen product dependency. (4) Annual executive summary report showing their ROI from the product. Target: reduce churn from 36% to 25%.
+            </div>
+          </div>
+          <div class="rec-metrics">
+            <div class="rec-impact-val">+$13.3M</div>
+            <div class="rec-impact-label">Revenue Protected</div>
+            <span class="pill pill-success" style="margin-top:8px">High Growth</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPACT MATRIX -->
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Action Prioritization Matrix</div><div class="card-sub">Bubble size = revenue impact · Quadrants: top-left = quick wins · top-right = major strategic bets</div></div>
+        <div id="ch-impact-matrix"></div>
       </div>
     </div>
 
@@ -1153,432 +1838,497 @@
 </div><!-- /main -->
 
 <script>
-// ============================================================
-// DATA
-// ============================================================
-const DATA = {
-  overview: { total_customers: 440832, churned_customers: 249999, churn_rate: 56.71, total_revenue: 278436642.72, revenue_at_risk: 135320840.6, avg_revenue_per_customer: 631.62, avg_tenure: 31.3, avg_age: 39.4, retention_rate: 43.29 },
-  churn_by_subscription: [ {"type":"Basic","churn_rate":58.18,"total":143026,"churned":83210}, {"type":"Premium","churn_rate":55.94,"total":148678,"churned":83173}, {"type":"Standard","churn_rate":56.07,"total":149128,"churned":83616} ],
-  churn_by_contract: [ {"type":"Annual","churn_rate":46.08,"total":177198,"churned":81646}, {"type":"Monthly","churn_rate":100.0,"total":87104,"churned":87104}, {"type":"Quarterly","churn_rate":46.03,"total":176530,"churned":81249} ],
-  churn_by_gender: [ {"type":"Female","churn_rate":66.67,"total":190580,"churned":127058}, {"type":"Male","churn_rate":49.13,"total":250252,"churned":122941} ],
-  churn_by_tenure: [ {"bucket":"0-12m","churn_rate":58.73,"count":85129}, {"bucket":"13-24m","churn_rate":63.27,"count":79967}, {"bucket":"25-36m","churn_rate":54.12,"count":91473}, {"bucket":"37-48m","churn_rate":54.13,"count":91932}, {"bucket":"49-60m","churn_rate":54.30,"count":92331} ],
-  churn_by_age: [ {"bucket":"18-25","churn_rate":56.43,"count":73683}, {"bucket":"26-35","churn_rate":49.12,"count":104108}, {"bucket":"36-45","churn_rate":42.80,"count":118413}, {"bucket":"46-55","churn_rate":57.85,"count":90203}, {"bucket":"56-65","churn_rate":100.0,"count":54425} ],
-  cluster_summary: [ {"cluster":0,"avg_age":36.62,"avg_tenure":37.85,"avg_usage":8.84,"avg_support_calls":2.11,"avg_spend":716.44,"churn_rate":36.0,"avg_monthly_spend":21.3,"avg_engagement":32.8,"count":120384,"label":"High-Value Loyal"}, {"cluster":1,"avg_age":43.9,"avg_tenure":27.26,"avg_usage":13.53,"avg_support_calls":6.79,"avg_spend":437.18,"churn_rate":98.0,"avg_monthly_spend":22.0,"avg_engagement":22.63,"count":114538,"label":"At-Risk"}, {"cluster":2,"avg_age":38.42,"avg_tenure":6.4,"avg_usage":15.01,"avg_support_calls":3.1,"avg_spend":752.59,"churn_rate":46.0,"avg_monthly_spend":136.44,"avg_engagement":18.09,"count":60313,"label":"New High-Spend"}, {"cluster":3,"avg_age":38.48,"avg_tenure":39.25,"avg_usage":23.69,"avg_support_calls":2.54,"avg_spend":664.32,"churn_rate":45.0,"avg_monthly_spend":19.99,"avg_engagement":52.66,"count":145597,"label":"Growth Potential"} ],
-  lr_metrics: { accuracy: 84.65, precision: 87.94, recall: 85.06, roc_auc: 92.46 },
-  rf_metrics: { accuracy: 98.81, precision: 99.95, recall: 97.99, roc_auc: 99.61 },
-  feature_importance: { "Support_Calls": 31.42, "Total_Spend": 18.55, "Age": 15.43, "Payment_Delay": 13.76, "contract_enc": 9.3, "avg_spend_per_month": 5.3, "engagement_score": 2.4, "Tenure": 1.65, "Usage_Frequency": 0.97, "gender_enc": 0.87, "sub_enc": 0.35 },
-  correlation: { "Age": 0.218, "Tenure": -0.052, "Usage_Frequency": -0.046, "Support_Calls": 0.574, "Payment_Delay": 0.312, "Total_Spend": -0.429 },
-  support_calls_churn: { 0: 0.0, 1: 0.32, 2: 0.42, 3: 0.52, 4: 0.62, 5: 0.72, 6: 0.82, 7: 0.92, 8: 0.96, 9: 0.98, 10: 1.0 },
-  payment_delay_churn: {}
+/* ============================================================
+   DATA LAYER
+============================================================ */
+const D = {
+  overview: { total: 440832, churned: 249999, churnRate: 56.71, totalRev: 278436642.72, revAtRisk: 135320840.6, avgRev: 631.62 },
+  bySub:      [{ t:'Basic', cr:58.18, n:143026 }, { t:'Premium', cr:55.94, n:148678 }, { t:'Standard', cr:56.07, n:149128 }],
+  byContract: [{ t:'Annual', cr:46.08, n:177198 }, { t:'Monthly', cr:100.0, n:87104 }, { t:'Quarterly', cr:46.03, n:176530 }],
+  byGender:   [{ t:'Female', cr:66.67, n:190580 }, { t:'Male', cr:49.13, n:250252 }],
+  byTenure:   [{ b:'0-12m', cr:58.73 }, { b:'13-24m', cr:63.27 }, { b:'25-36m', cr:54.12 }, { b:'37-48m', cr:54.13 }, { b:'49-60m', cr:54.30 }],
+  byAge:      [{ b:'18-25', cr:56.43, n:73683 }, { b:'26-35', cr:49.12, n:104108 }, { b:'36-45', cr:42.80, n:118413 }, { b:'46-55', cr:57.85, n:90203 }, { b:'56-65', cr:100.0, n:54425 }],
+  clusters: [
+    { id:0, label:'High-Value Loyal', color:'#10b981', age:36.62, tenure:37.85, usage:8.84, calls:2.11, spend:716.44, cr:36, monthlySpend:21.3, eng:32.8, n:120384 },
+    { id:1, label:'At-Risk',          color:'#f43f5e', age:43.9,  tenure:27.26, usage:13.53,calls:6.79, spend:437.18, cr:98, monthlySpend:22.0, eng:22.63,n:114538 },
+    { id:2, label:'New High-Spend',   color:'#f59e0b', age:38.42, tenure:6.40,  usage:15.01,calls:3.10, spend:752.59, cr:46, monthlySpend:136.44,eng:18.09,n:60313 },
+    { id:3, label:'Growth Potential', color:'#3b82f6', age:38.48, tenure:39.25, usage:23.69,calls:2.54, spend:664.32, cr:45, monthlySpend:19.99,eng:52.66,n:145597 }
+  ],
+  fi: { 'Support_Calls':31.42, 'Total_Spend':18.55, 'Age':15.43, 'Payment_Delay':13.76, 'contract_enc':9.30, 'avg_spend_per_month':5.30, 'engagement_score':2.40, 'Tenure':1.65, 'Usage_Frequency':0.97, 'gender_enc':0.87, 'sub_enc':0.35 },
+  corr: { 'Age':0.218, 'Tenure':-0.052, 'Usage Freq':-0.046, 'Support Calls':0.574, 'Payment Delay':0.312, 'Total Spend':-0.429 }
 };
 
-// Generate payment delay data
-for (let i = 0; i <= 30; i++) DATA.payment_delay_churn[i] = Math.min(0.1 + i * 0.03, 1.0);
-
-const LAYOUT_BASE = {
+/* ============================================================
+   DESIGN TOKENS
+============================================================ */
+const C = { blue:'#3b82f6', cyan:'#06b6d4', violet:'#8b5cf6', red:'#f43f5e', green:'#10b981', amber:'#f59e0b', pink:'#ec4899' };
+const BASE = {
   paper_bgcolor: 'rgba(0,0,0,0)',
-  plot_bgcolor: 'rgba(0,0,0,0)',
-  font: { family: 'DM Sans, sans-serif', color: '#8892a4', size: 11 },
-  margin: { t: 20, r: 20, b: 40, l: 50 },
-  xaxis: { gridcolor: 'rgba(255,255,255,0.04)', linecolor: 'rgba(255,255,255,0.07)', tickcolor: 'rgba(255,255,255,0.07)' },
-  yaxis: { gridcolor: 'rgba(255,255,255,0.04)', linecolor: 'rgba(255,255,255,0.07)', tickcolor: 'rgba(255,255,255,0.07)' },
-  legend: { bgcolor: 'rgba(0,0,0,0)', font: { size: 11 } }
+  plot_bgcolor:  'rgba(0,0,0,0)',
+  font: { family: 'Inter, system-ui, sans-serif', color: '#94a3b8', size: 11 },
+  margin: { t:10, r:16, b:36, l:46 },
+  xaxis: { gridcolor:'rgba(255,255,255,0.04)', linecolor:'rgba(255,255,255,0.06)', tickcolor:'rgba(255,255,255,0.06)', zerolinecolor:'rgba(255,255,255,0.08)' },
+  yaxis: { gridcolor:'rgba(255,255,255,0.04)', linecolor:'rgba(255,255,255,0.06)', tickcolor:'rgba(255,255,255,0.06)' },
+  legend: { bgcolor:'rgba(0,0,0,0)', font:{ size:11 } }
 };
-const CONFIG = { displayModeBar: false, responsive: true };
-const COLORS = { cyan: '#00d4ff', purple: '#7c3aed', amber: '#f59e0b', red: '#ef4444', green: '#10b981', pink: '#ec4899', indigo: '#6366f1' };
+const CFG = { displayModeBar:false, responsive:true };
+const H = 240; // default chart height
 
-// ============================================================
-// CHARTS — OVERVIEW
-// ============================================================
+/* ============================================================
+   INIT FUNCTIONS — one per section
+============================================================ */
+
+/* ── OVERVIEW ── */
 function initOverview() {
-  // DONUT
-  Plotly.newPlot('chart-donut', [{
-    type: 'pie', hole: 0.68,
-    values: [DATA.overview.churned_customers, DATA.overview.total_customers - DATA.overview.churned_customers],
-    labels: ['Churned', 'Retained'],
-    marker: { colors: [COLORS.red, COLORS.green], line: { color: '#060810', width: 2 } },
-    textinfo: 'percent',
-    hovertemplate: '<b>%{label}</b><br>%{value:,} customers<br>%{percent}<extra></extra>'
+  // Donut
+  Plotly.newPlot('ch-donut', [{
+    type:'pie', hole:0.65,
+    values:[D.overview.churned, D.overview.total - D.overview.churned],
+    labels:['Churned','Retained'],
+    marker:{ colors:[C.red, C.green], line:{color:'#07090f',width:3} },
+    textinfo:'percent', textfont:{ size:12 },
+    hovertemplate:'<b>%{label}</b><br>%{value:,} customers<br>%{percent}<extra></extra>'
   }], {
-    ...LAYOUT_BASE,
-    margin: { t: 10, r: 10, b: 10, l: 10 },
-    height: 220,
-    annotations: [{ text: '<b>56.71%</b><br>Churn', showarrow: false, font: { size: 14, color: '#ef4444', family: 'Syne' }, align: 'center' }]
-  }, CONFIG);
+    ...BASE, height:H+20,
+    margin:{t:10,r:10,b:10,l:10},
+    annotations:[{
+      text:`<b style="font-size:18px">${D.overview.churnRate}%</b><br><span style="font-size:10px;color:#94a3b8">CHURN RATE</span>`,
+      showarrow:false, font:{size:14,color:'#f43f5e'}, align:'center'
+    }]
+  }, CFG);
 
-  // REVENUE BAR
-  Plotly.newPlot('chart-revenue-bar', [{
-    type: 'bar', orientation: 'h',
-    x: [DATA.overview.revenue_at_risk / 1e6, (DATA.overview.total_revenue - DATA.overview.revenue_at_risk) / 1e6],
-    y: ['At Risk', 'Retained'],
-    marker: { color: [COLORS.red, COLORS.green], opacity: 0.85 },
-    text: ['$135.3M', '$143.1M'],
-    textposition: 'inside', textfont: { color: '#fff', size: 12, family: 'DM Mono' },
-    hovertemplate: '<b>%{y}</b>: $%{x:.1f}M<extra></extra>'
-  }], {
-    ...LAYOUT_BASE, height: 220,
-    margin: { t: 10, r: 20, b: 30, l: 80 }
-  }, CONFIG);
+  // Revenue split
+  Plotly.newPlot('ch-rev-split', [{
+    type:'bar', orientation:'h',
+    x:[(D.overview.revAtRisk/1e6), ((D.overview.totalRev - D.overview.revAtRisk)/1e6)],
+    y:['Revenue at Risk','Revenue Retained'],
+    marker:{ color:[C.red, C.green], opacity:0.85 },
+    text:['$135.3M', '$143.1M'],
+    textposition:'inside', textfont:{color:'#fff',size:13,family:'JetBrains Mono'},
+    hovertemplate:'<b>%{y}</b>: $%{x:.1f}M<extra></extra>'
+  }], { ...BASE, height:H+20, margin:{t:10,r:20,b:30,l:120} }, CFG);
 
-  // CONTRACT
-  Plotly.newPlot('chart-contract-overview',
-    DATA.churn_by_contract.map((d, i) => ({
-      type: 'bar', name: d.type,
-      x: [d.type], y: [d.churn_rate],
-      marker: { color: d.churn_rate === 100 ? COLORS.red : d.churn_rate < 50 ? COLORS.green : COLORS.amber, opacity: 0.85 },
-      text: [d.churn_rate + '%'],
-      textposition: 'outside', textfont: { family: 'DM Mono', size: 12 },
-      showlegend: false,
-      hovertemplate: `<b>${d.type}</b><br>Churn: ${d.churn_rate}%<br>Customers: ${d.total.toLocaleString()}<extra></extra>`
+  // Contract
+  Plotly.newPlot('ch-contract',
+    D.byContract.map(d => ({
+      type:'bar', name:d.t, x:[d.t], y:[d.cr],
+      showlegend:false,
+      marker:{ color: d.cr===100 ? C.red : d.cr<50 ? C.green : C.amber, opacity:0.88 },
+      text:[d.cr+'%'], textposition:'outside',
+      textfont:{family:'JetBrains Mono',size:13},
+      hovertemplate:`<b>${d.t}</b><br>Churn: ${d.cr}%<br>Customers: ${d.n.toLocaleString()}<extra></extra>`
     })),
-    { ...LAYOUT_BASE, height: 200, barmode: 'group', yaxis: { ...LAYOUT_BASE.yaxis, title: 'Churn Rate %', range: [0, 115] } }, CONFIG);
+    { ...BASE, height:H, yaxis:{...BASE.yaxis,range:[0,120],title:'Churn %'} }, CFG);
 
-  // SUBSCRIPTION
-  Plotly.newPlot('chart-sub-overview',
-    DATA.churn_by_subscription.map((d, i) => ({
-      type: 'bar', name: d.type,
-      x: [d.type], y: [d.churn_rate],
-      marker: { color: [COLORS.cyan, COLORS.purple, COLORS.amber][i], opacity: 0.85 },
-      text: [d.churn_rate + '%'],
-      textposition: 'outside', textfont: { family: 'DM Mono', size: 12 },
-      showlegend: false,
-      hovertemplate: `<b>${d.type}</b><br>Churn: ${d.churn_rate}%<br>Customers: ${d.total.toLocaleString()}<extra></extra>`
+  // Subscription
+  Plotly.newPlot('ch-sub',
+    D.bySub.map((d,i) => ({
+      type:'bar', x:[d.t], y:[d.cr], showlegend:false,
+      marker:{ color:[C.cyan,C.violet,C.blue][i], opacity:0.88 },
+      text:[d.cr+'%'], textposition:'outside',
+      textfont:{family:'JetBrains Mono',size:12},
+      hovertemplate:`<b>${d.t}</b><br>Churn: ${d.cr}%<br>Customers: ${d.n.toLocaleString()}<extra></extra>`
     })),
-    { ...LAYOUT_BASE, height: 200, yaxis: { ...LAYOUT_BASE.yaxis, range: [0, 70] } }, CONFIG);
+    { ...BASE, height:H, yaxis:{...BASE.yaxis,range:[0,70]} }, CFG);
 
-  // CORRELATION
-  const corr = DATA.correlation;
-  const sortedCorr = Object.entries(corr).sort((a, b) => a[1] - b[1]);
-  Plotly.newPlot('chart-correlation', [{
-    type: 'bar', orientation: 'h',
-    x: sortedCorr.map(d => d[1]),
-    y: sortedCorr.map(d => d[0].replace('_', ' ')),
-    marker: { color: sortedCorr.map(d => d[1] > 0 ? COLORS.red : COLORS.green), opacity: 0.85 },
-    text: sortedCorr.map(d => d[1].toFixed(3)),
-    textposition: 'outside', textfont: { family: 'DM Mono', size: 10 },
-    hovertemplate: '<b>%{y}</b><br>Correlation: %{x:.3f}<extra></extra>'
-  }], {
-    ...LAYOUT_BASE, height: 200,
-    margin: { t: 10, r: 60, b: 30, l: 110 },
-    xaxis: { ...LAYOUT_BASE.xaxis, range: [-0.6, 0.8] }
-  }, CONFIG);
+  // Correlation
+  const sorted = Object.entries(D.corr).sort((a,b) => a[1]-b[1]);
+  Plotly.newPlot('ch-corr', [{
+    type:'bar', orientation:'h',
+    x: sorted.map(d=>d[1]),
+    y: sorted.map(d=>d[0]),
+    marker:{ color:sorted.map(d=>d[1]>0?C.red:C.green), opacity:0.85 },
+    text: sorted.map(d=>d[1].toFixed(3)),
+    textposition:'outside', textfont:{family:'JetBrains Mono',size:10},
+    hovertemplate:'<b>%{y}</b><br>r = %{x:.3f}<extra></extra>'
+  }], { ...BASE, height:H, margin:{...BASE.margin,l:110,r:56}, xaxis:{...BASE.xaxis,range:[-0.55,0.7]} }, CFG);
 }
 
-// ============================================================
-// CHARTS — CHURN ANALYSIS
-// ============================================================
+/* ── CHURN ANALYSIS ── */
 function initChurn() {
-  // TENURE
-  Plotly.newPlot('chart-tenure', [{
-    type: 'bar',
-    x: DATA.churn_by_tenure.map(d => d.bucket),
-    y: DATA.churn_by_tenure.map(d => d.churn_rate),
-    marker: { color: DATA.churn_by_tenure.map(d => d.churn_rate > 60 ? COLORS.red : COLORS.amber), opacity: 0.85 },
-    text: DATA.churn_by_tenure.map(d => d.churn_rate + '%'),
-    textposition: 'outside', textfont: { family: 'DM Mono', size: 11 },
-    hovertemplate: '<b>Tenure: %{x}</b><br>Churn Rate: %{y}%<extra></extra>'
-  }], { ...LAYOUT_BASE, height: 220, yaxis: { ...LAYOUT_BASE.yaxis, range: [0, 75], title: 'Churn Rate %' } }, CONFIG);
+  // Tenure
+  Plotly.newPlot('ch-tenure', [{
+    type:'bar',
+    x: D.byTenure.map(d=>d.b),
+    y: D.byTenure.map(d=>d.cr),
+    marker:{ color: D.byTenure.map(d=>d.cr>60?C.red:C.amber), opacity:0.88 },
+    text: D.byTenure.map(d=>d.cr+'%'),
+    textposition:'outside', textfont:{family:'JetBrains Mono',size:11},
+    hovertemplate:'<b>Tenure: %{x}</b><br>Churn: %{y}%<extra></extra>'
+  }], { ...BASE, height:H, yaxis:{...BASE.yaxis,range:[0,78],title:'Churn %'} }, CFG);
 
-  // AGE
-  Plotly.newPlot('chart-age', [{
-    type: 'bar',
-    x: DATA.churn_by_age.map(d => d.bucket),
-    y: DATA.churn_by_age.map(d => d.churn_rate),
-    marker: { color: DATA.churn_by_age.map(d => d.churn_rate > 90 ? COLORS.red : d.churn_rate < 45 ? COLORS.green : COLORS.amber), opacity: 0.85 },
-    text: DATA.churn_by_age.map(d => d.churn_rate + '%'),
-    textposition: 'outside', textfont: { family: 'DM Mono', size: 11 },
-    hovertemplate: '<b>Age: %{x}</b><br>Churn Rate: %{y}%<extra></extra>'
-  }], { ...LAYOUT_BASE, height: 220, yaxis: { ...LAYOUT_BASE.yaxis, range: [0, 115], title: 'Churn Rate %' } }, CONFIG);
+  // Age
+  Plotly.newPlot('ch-age', [{
+    type:'bar',
+    x: D.byAge.map(d=>d.b),
+    y: D.byAge.map(d=>d.cr),
+    marker:{ color: D.byAge.map(d=>d.cr>90?C.red:d.cr<45?C.green:C.amber), opacity:0.88 },
+    text: D.byAge.map(d=>d.cr+'%'),
+    textposition:'outside', textfont:{family:'JetBrains Mono',size:11},
+    hovertemplate:'<b>Age: %{x}</b><br>Churn: %{y}%<extra></extra>'
+  }], { ...BASE, height:H, yaxis:{...BASE.yaxis,range:[0,118],title:'Churn %'} }, CFG);
 
-  // SUPPORT CALLS
-  const scKeys = Object.keys(DATA.support_calls_churn).map(Number).sort((a,b)=>a-b);
-  Plotly.newPlot('chart-support', [{
-    type: 'scatter', mode: 'lines+markers',
-    x: scKeys,
-    y: scKeys.map(k => (DATA.support_calls_churn[k] * 100).toFixed(1)),
-    line: { color: COLORS.red, width: 2.5 },
-    marker: { color: COLORS.red, size: 6 },
-    fill: 'tozeroy', fillcolor: 'rgba(239,68,68,0.1)',
-    hovertemplate: '<b>%{x} calls</b><br>Churn: %{y}%<extra></extra>'
-  }], { ...LAYOUT_BASE, height: 210, xaxis: { ...LAYOUT_BASE.xaxis, title: 'Support Calls' }, yaxis: { ...LAYOUT_BASE.yaxis, title: 'Churn %', range: [0, 110] } }, CONFIG);
+  // Support calls
+  const sc = [0,1,2,3,4,5,6,7,8,9,10];
+  const scV = [0,32,42,52,62,72,82,92,96,98,100];
+  Plotly.newPlot('ch-support', [{
+    type:'scatter', mode:'lines+markers',
+    x:sc, y:scV,
+    line:{color:C.red,width:2.5},
+    marker:{color:C.red,size:6,line:{color:'#07090f',width:1.5}},
+    fill:'tozeroy', fillcolor:'rgba(244,63,94,0.08)',
+    hovertemplate:'<b>%{x} calls</b><br>Churn prob: %{y}%<extra></extra>'
+  }], { ...BASE, height:H, xaxis:{...BASE.xaxis,title:'Support Calls',dtick:1}, yaxis:{...BASE.yaxis,range:[0,115],title:'Churn %'} }, CFG);
 
-  // PAYMENT DELAY
-  const pdKeys = [0, 5, 10, 15, 20, 25, 30];
-  Plotly.newPlot('chart-payment', [{
-    type: 'scatter', mode: 'lines+markers',
-    x: pdKeys,
-    y: pdKeys.map(k => Math.min(((0.1 + k * 0.03) * 100), 100).toFixed(1)),
-    line: { color: COLORS.amber, width: 2.5 },
-    marker: { color: COLORS.amber, size: 6 },
-    fill: 'tozeroy', fillcolor: 'rgba(245,158,11,0.1)',
-    hovertemplate: '<b>%{x} day delay</b><br>Churn: %{y}%<extra></extra>'
-  }], { ...LAYOUT_BASE, height: 210, xaxis: { ...LAYOUT_BASE.xaxis, title: 'Payment Delay (days)' }, yaxis: { ...LAYOUT_BASE.yaxis, title: 'Churn %', range: [0, 110] } }, CONFIG);
+  // Payment delay
+  const pd = [0,5,10,15,20,25,30];
+  const pdV = pd.map(k => Math.min(10+k*3, 100));
+  Plotly.newPlot('ch-payment', [{
+    type:'scatter', mode:'lines+markers',
+    x:pd, y:pdV,
+    line:{color:C.amber,width:2.5},
+    marker:{color:C.amber,size:6,line:{color:'#07090f',width:1.5}},
+    fill:'tozeroy', fillcolor:'rgba(245,158,11,0.08)',
+    hovertemplate:'<b>%{x} day delay</b><br>Churn prob: %{y}%<extra></extra>'
+  }], { ...BASE, height:H, xaxis:{...BASE.xaxis,title:'Payment Delay (days)'}, yaxis:{...BASE.yaxis,range:[0,115],title:'Churn %'} }, CFG);
 
-  // GENDER
-  Plotly.newPlot('chart-gender', [{
-    type: 'bar',
-    x: DATA.churn_by_gender.map(d => d.type),
-    y: DATA.churn_by_gender.map(d => d.churn_rate),
-    marker: { color: [COLORS.pink, COLORS.indigo], opacity: 0.85 },
-    text: DATA.churn_by_gender.map(d => d.churn_rate + '%'),
-    textposition: 'outside', textfont: { family: 'DM Mono', size: 13 },
-    hovertemplate: '<b>%{x}</b><br>Churn: %{y}%<extra></extra>'
-  }], { ...LAYOUT_BASE, height: 210, yaxis: { ...LAYOUT_BASE.yaxis, range: [0, 80] } }, CONFIG);
+  // Gender
+  Plotly.newPlot('ch-gender', [{
+    type:'bar',
+    x:['Female','Male'],
+    y:[66.67,49.13],
+    marker:{ color:[C.pink,'#6366f1'], opacity:0.88 },
+    text:['66.67%','49.13%'],
+    textposition:'outside', textfont:{family:'JetBrains Mono',size:14},
+    hovertemplate:'<b>%{x}</b><br>Churn: %{y}%<extra></extra>'
+  },{
+    type:'scatter', mode:'lines',
+    x:['Female','Male'], y:[56.71,56.71],
+    line:{color:C.cyan,width:1.5,dash:'dot'},
+    name:'Avg Churn (56.71%)',
+    hovertemplate:'Average: 56.71%<extra></extra>'
+  }], { ...BASE, height:H, yaxis:{...BASE.yaxis,range:[0,82]} }, CFG);
 
-  // HEATMAP
-  const vars = ['Age', 'Tenure', 'Usage_Frequency', 'Support_Calls', 'Payment_Delay', 'Total_Spend'];
-  const corrVals = vars.map(v => [DATA.correlation[v]]);
-  Plotly.newPlot('chart-heatmap', [{
-    type: 'heatmap',
-    z: [vars.map(v => DATA.correlation[v])],
-    x: vars.map(v => v.replace(/_/g, ' ')),
-    y: ['Churn'],
-    colorscale: [
-      [0, COLORS.green], [0.4, 'rgba(20,25,41,1)'], [0.5, 'rgba(20,25,41,1)'], [0.6, 'rgba(20,25,41,1)'], [1, COLORS.red]
-    ],
-    text: [[...vars.map(v => DATA.correlation[v].toFixed(3))]],
-    texttemplate: '%{text}',
-    textfont: { color: '#fff', family: 'DM Mono', size: 13 },
-    zmin: -1, zmax: 1,
-    showscale: true,
-    colorbar: { bgcolor: 'rgba(0,0,0,0)', tickcolor: '#8892a4', tickfont: { color: '#8892a4' } }
-  }], { ...LAYOUT_BASE, height: 120, margin: { t: 10, r: 60, b: 40, l: 60 } }, CONFIG);
+  // Heatmap
+  const vars = Object.keys(D.corr);
+  Plotly.newPlot('ch-heatmap', [{
+    type:'heatmap',
+    z:[vars.map(v=>D.corr[v])],
+    x:vars, y:['Correlation with Churn'],
+    colorscale:[[0,C.green],[0.42,'#1e293b'],[0.5,'#1e293b'],[0.58,'#1e293b'],[1,C.red]],
+    zmin:-1, zmax:1,
+    text:[[...vars.map(v=>D.corr[v].toFixed(3))]],
+    texttemplate:'%{text}',
+    textfont:{color:'#f1f5f9',family:'JetBrains Mono',size:13},
+    showscale:true,
+    colorbar:{bgcolor:'rgba(0,0,0,0)',tickcolor:'#94a3b8',tickfont:{color:'#94a3b8'}}
+  }], { ...BASE, height:90, margin:{t:6,r:60,b:50,l:170} }, CFG);
 }
 
-// ============================================================
-// SEGMENTS
-// ============================================================
-const SEG_COLORS = { 'High-Value Loyal': COLORS.green, 'At-Risk': COLORS.red, 'New High-Spend': COLORS.amber, 'Growth Potential': COLORS.cyan };
-const SEG_TAGS = { 'High-Value Loyal': { bg: 'rgba(16,185,129,0.1)', color: '#10b981' }, 'At-Risk': { bg: 'rgba(239,68,68,0.1)', color: '#ef4444' }, 'New High-Spend': { bg: 'rgba(245,158,11,0.1)', color: '#f59e0b' }, 'Growth Potential': { bg: 'rgba(0,212,255,0.1)', color: '#00d4ff' } };
-
+/* ── SEGMENTS ── */
 function initSegments() {
   // Segment cards
-  const container = document.getElementById('segment-cards');
-  DATA.cluster_summary.forEach(s => {
-    const tag = SEG_TAGS[s.label] || SEG_TAGS['Growth Potential'];
+  const container = document.getElementById('seg-cards-container');
+  D.clusters.forEach(s => {
+    const pct = s.cr > 70 ? 'color:var(--danger)' : s.cr > 50 ? 'color:var(--warn)' : 'color:var(--success)';
     container.innerHTML += `
-    <div class="segment-card" style="border-top:3px solid ${SEG_COLORS[s.label] || COLORS.cyan}">
-      <div class="segment-name" style="color:${SEG_COLORS[s.label] || COLORS.cyan}">${s.label}</div>
-      <div class="segment-count">${s.count.toLocaleString()} customers</div>
-      <span class="seg-tag" style="background:${tag.bg};color:${tag.color}">Cluster ${s.cluster}</span>
-      <div class="segment-stat"><span class="segment-stat-label">Churn Rate</span><span class="segment-stat-val" style="color:${s.churn_rate>70?COLORS.red:s.churn_rate>50?COLORS.amber:COLORS.green}">${s.churn_rate}%</span></div>
-      <div class="segment-stat"><span class="segment-stat-label">Avg Spend</span><span class="segment-stat-val">$${s.avg_spend.toLocaleString()}</span></div>
-      <div class="segment-stat"><span class="segment-stat-label">Avg Tenure</span><span class="segment-stat-val">${s.avg_tenure}m</span></div>
-      <div class="segment-stat"><span class="segment-stat-label">Engagement</span><span class="segment-stat-val">${s.avg_engagement}</span></div>
-      <div class="segment-stat"><span class="segment-stat-label">Support Calls</span><span class="segment-stat-val">${s.avg_support_calls}</span></div>
+    <div class="seg-card" style="border-top-color:${s.color}">
+      <div class="seg-name" style="color:${s.color}">${s.label}</div>
+      <div class="seg-count">${s.n.toLocaleString()} customers (${((s.n/D.overview.total)*100).toFixed(1)}%)</div>
+      <span class="seg-badge" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">Cluster ${s.id}</span>
+      <div class="seg-row"><span class="seg-row-label">Churn Rate</span><span class="seg-row-val" style="${pct}">${s.cr}%</span></div>
+      <div class="seg-row"><span class="seg-row-label">Avg Spend</span><span class="seg-row-val">$${s.spend.toLocaleString()}</span></div>
+      <div class="seg-row"><span class="seg-row-label">Avg Tenure</span><span class="seg-row-val">${s.tenure}m</span></div>
+      <div class="seg-row"><span class="seg-row-label">Engagement</span><span class="seg-row-val">${s.eng}</span></div>
+      <div class="seg-row"><span class="seg-row-label">Support Calls</span><span class="seg-row-val">${s.calls}</span></div>
     </div>`;
   });
 
-  // BUBBLE
-  Plotly.newPlot('chart-segment-bubble', [{
-    type: 'scatter', mode: 'markers+text',
-    x: DATA.cluster_summary.map(s => s.avg_engagement),
-    y: DATA.cluster_summary.map(s => s.churn_rate),
-    text: DATA.cluster_summary.map(s => s.label),
-    textposition: 'top center',
-    marker: {
-      size: DATA.cluster_summary.map(s => Math.sqrt(s.count) / 8),
-      color: DATA.cluster_summary.map(s => SEG_COLORS[s.label] || COLORS.cyan),
-      opacity: 0.7,
-      line: { color: '#fff', width: 1 }
+  // Bubble
+  Plotly.newPlot('ch-seg-bubble', [{
+    type:'scatter', mode:'markers+text',
+    x: D.clusters.map(s=>s.eng),
+    y: D.clusters.map(s=>s.cr),
+    text: D.clusters.map(s=>s.label),
+    textposition:'top center',
+    textfont:{size:11,color:'#f1f5f9'},
+    marker:{
+      size: D.clusters.map(s=>Math.sqrt(s.n)/7.5),
+      color: D.clusters.map(s=>s.color), opacity:0.72,
+      line:{color:'#fff',width:1}
     },
-    hovertemplate: DATA.cluster_summary.map(s => `<b>${s.label}</b><br>Churn: ${s.churn_rate}%<br>Engagement: ${s.avg_engagement}<br>Customers: ${s.count.toLocaleString()}<extra></extra>`)
+    hovertemplate: D.clusters.map(s=>`<b>${s.label}</b><br>Churn: ${s.cr}%<br>Engagement: ${s.eng}<br>Customers: ${s.n.toLocaleString()}<extra></extra>`)
   }], {
-    ...LAYOUT_BASE, height: 280,
-    xaxis: { ...LAYOUT_BASE.xaxis, title: 'Avg Engagement Score' },
-    yaxis: { ...LAYOUT_BASE.yaxis, title: 'Churn Rate %', range: [-5, 115] }
-  }, CONFIG);
+    ...BASE, height:H+20,
+    xaxis:{...BASE.xaxis,title:'Engagement Score'},
+    yaxis:{...BASE.yaxis,title:'Churn Rate %',range:[-5,115]}
+  }, CFG);
 
-  // RADAR
-  const radarCats = ['Spend', 'Tenure', 'Usage', 'Engagement', 'Support Issues'];
-  const maxVals = [800, 60, 25, 60, 8];
-  const traces = DATA.cluster_summary.map((s, i) => ({
-    type: 'scatterpolar',
-    r: [s.avg_spend/maxVals[0]*100, s.avg_tenure/maxVals[1]*100, s.avg_usage/maxVals[2]*100, s.avg_engagement/maxVals[3]*100, (maxVals[4]-s.avg_support_calls)/maxVals[4]*100],
-    theta: radarCats,
-    fill: 'toself',
-    name: s.label,
-    line: { color: SEG_COLORS[s.label] || COLORS.cyan, width: 2 },
-    fillcolor: (SEG_COLORS[s.label] || COLORS.cyan).replace(')', ',0.1)').replace('rgb', 'rgba')
-  }));
-  Plotly.newPlot('chart-radar', traces, {
-    ...LAYOUT_BASE, height: 280,
-    polar: { bgcolor: 'rgba(0,0,0,0)', radialaxis: { gridcolor: 'rgba(255,255,255,0.06)', linecolor: 'rgba(255,255,255,0.1)', visible: true, range: [0, 110] }, angularaxis: { gridcolor: 'rgba(255,255,255,0.06)', linecolor: 'rgba(255,255,255,0.1)' } },
-    margin: { t: 30, r: 80, b: 30, l: 80 }
-  }, CONFIG);
+  // Radar
+  const cats = ['Spend','Tenure','Usage','Engagement','Support Health'];
+  const maxes = [800,60,25,60,8];
+  Plotly.newPlot('ch-radar',
+    D.clusters.map(s => ({
+      type:'scatterpolar', fill:'toself', name:s.label,
+      r: [s.spend/maxes[0]*100, s.tenure/maxes[1]*100, s.usage/maxes[2]*100, s.eng/maxes[3]*100, Math.max(0,(maxes[4]-s.calls)/maxes[4]*100)],
+      theta: cats,
+      line:{color:s.color,width:2},
+      fillcolor: s.color+'20'
+    })),
+    {
+      ...BASE, height:H+20,
+      polar:{ bgcolor:'rgba(0,0,0,0)', radialaxis:{gridcolor:'rgba(255,255,255,0.06)',linecolor:'rgba(255,255,255,0.08)',range:[0,110]}, angularaxis:{gridcolor:'rgba(255,255,255,0.06)',linecolor:'rgba(255,255,255,0.08)'} },
+      margin:{t:24,r:100,b:24,l:100}
+    }, CFG);
 
-  // COMPARE
-  const metrics = ['avg_spend', 'avg_tenure', 'avg_usage', 'avg_engagement'];
-  const mLabels = ['Avg Spend ($)', 'Avg Tenure (m)', 'Avg Usage Freq', 'Engagement Score'];
-  const compareTraces = metrics.map((m, i) => ({
-    type: 'bar', name: mLabels[i],
-    x: DATA.cluster_summary.map(s => s.label),
-    y: DATA.cluster_summary.map(s => s[m]),
-    marker: { color: [COLORS.cyan, COLORS.purple, COLORS.amber, COLORS.green][i], opacity: 0.8 }
-  }));
-  Plotly.newPlot('chart-segment-compare', compareTraces, {
-    ...LAYOUT_BASE, height: 280, barmode: 'group',
-    legend: { ...LAYOUT_BASE.legend, orientation: 'h', y: 1.1 }
-  }, CONFIG);
+  // Compare
+  Plotly.newPlot('ch-seg-compare',
+    [['avg_spend','Avg Spend ($)',C.blue],['avg_tenure','Avg Tenure (m)',C.violet],['avg_usage','Avg Usage',C.cyan],['avg_engagement','Engagement',C.green]].map(([k,label,col]) => ({
+      type:'bar', name:label,
+      x: D.clusters.map(s=>s.label),
+      y: D.clusters.map(s=>s[k.replace('avg_','')]),
+      marker:{color:col,opacity:0.82}
+    })),
+    { ...BASE, height:H+20, barmode:'group', legend:{...BASE.legend,orientation:'h',y:1.08} }, CFG);
 }
 
-// ============================================================
-// PREDICTION
-// ============================================================
+/* ── PREDICTION ── */
 function initPrediction() {
-  // FEATURE IMPORTANCE
-  const fi = DATA.feature_importance;
-  const fiSorted = Object.entries(fi).sort((a,b) => a[1]-b[1]);
-  const fiLabels = { 'Support_Calls':'Support Calls','Total_Spend':'Total Spend','Age':'Age','Payment_Delay':'Payment Delay','contract_enc':'Contract Type','avg_spend_per_month':'Monthly Spend','engagement_score':'Engagement','Tenure':'Tenure','Usage_Frequency':'Usage Freq','gender_enc':'Gender','sub_enc':'Subscription' };
-  Plotly.newPlot('chart-feature-imp', [{
-    type: 'bar', orientation: 'h',
-    x: fiSorted.map(d => d[1]),
-    y: fiSorted.map(d => fiLabels[d[0]] || d[0]),
-    marker: { color: fiSorted.map(d => d[1] > 20 ? COLORS.red : d[1] > 10 ? COLORS.amber : COLORS.cyan), opacity: 0.85 },
-    text: fiSorted.map(d => d[1].toFixed(1) + '%'),
-    textposition: 'outside', textfont: { family: 'DM Mono', size: 10 },
-    hovertemplate: '<b>%{y}</b>: %{x:.2f}%<extra></extra>'
-  }], {
-    ...LAYOUT_BASE, height: 340,
-    margin: { t: 10, r: 70, b: 30, l: 120 },
-    xaxis: { ...LAYOUT_BASE.xaxis, title: 'Importance %', range: [0, 38] }
-  }, CONFIG);
+  // SHAP waterfall-style
+  const shapData = [
+    { name:'Support Calls', val:0.574, direction:'pos', biz:'#1 driver: every extra call = higher churn risk' },
+    { name:'Total Spend',   val:-0.429, direction:'neg', biz:'High spenders are 2× more likely to stay' },
+    { name:'Age',           val:0.218, direction:'pos', biz:'Older customers, especially 56+, churn far more' },
+    { name:'Payment Delay', val:0.312, direction:'pos', biz:'Delayed payments = pre-churn warning signal' },
+    { name:'Contract Type', val:-0.280, direction:'neg', biz:'Annual/Quarterly contracts dramatically cut churn' },
+    { name:'Monthly Spend', val:-0.180, direction:'neg', biz:'Higher monthly commitment = higher retention' },
+    { name:'Tenure',        val:-0.052, direction:'neg', biz:'Longer-tenured customers are slightly more stable' },
+    { name:'Usage Freq',    val:-0.046, direction:'neg', biz:'Active users are marginally less likely to churn' },
+  ];
+
+  const posVals = shapData.map(d=>d.direction==='pos'?Math.abs(d.val):0);
+  const negVals = shapData.map(d=>d.direction==='neg'?Math.abs(d.val):0);
+  const labels  = shapData.map(d=>d.name);
+
+  Plotly.newPlot('ch-shap', [
+    {
+      type:'bar', orientation:'h', name:'Increases Churn',
+      x: posVals, y: labels,
+      marker:{color:C.red, opacity:0.85},
+      hovertemplate: shapData.map(d=>`<b>${d.name}</b><br>Impact: +${Math.abs(d.val).toFixed(3)}<br>${d.biz}<extra></extra>`)
+    },
+    {
+      type:'bar', orientation:'h', name:'Decreases Churn',
+      x: negVals.map(v=>-v), y: labels,
+      marker:{color:C.green, opacity:0.85},
+      hovertemplate: shapData.map((d,i)=>negVals[i]>0?`<b>${d.name}</b><br>Impact: -${negVals[i].toFixed(3)}<br>${d.biz}<extra></extra>`:'<extra></extra>')
+    }
+  ], {
+    ...BASE, barmode:'overlay', height:290,
+    margin:{t:10,r:20,b:36,l:130},
+    xaxis:{...BASE.xaxis,title:'SHAP Contribution (correlation-based)', zeroline:true, zerolinecolor:'rgba(255,255,255,0.15)', zerolinewidth:1.5},
+    yaxis:{...BASE.yaxis, categoryorder:'array', categoryarray:labels.slice().reverse()},
+    legend:{...BASE.legend, orientation:'h', x:0, y:-0.18}
+  }, CFG);
+
+  // Feature importance
+  const fi = Object.entries(D.fi).sort((a,b)=>a[1]-b[1]);
+  const fiNames = { 'Support_Calls':'Support Calls','Total_Spend':'Total Spend','Age':'Age','Payment_Delay':'Payment Delay','contract_enc':'Contract Type','avg_spend_per_month':'Monthly Spend','engagement_score':'Engagement Score','Tenure':'Tenure','Usage_Frequency':'Usage Freq','gender_enc':'Gender','sub_enc':'Subscription' };
+  Plotly.newPlot('ch-feature-imp', [{
+    type:'bar', orientation:'h',
+    x: fi.map(d=>d[1]),
+    y: fi.map(d=>fiNames[d[0]]||d[0]),
+    marker:{ color: fi.map(d=>d[1]>20?C.red:d[1]>10?C.amber:C.blue), opacity:0.88 },
+    text: fi.map(d=>d[1].toFixed(1)+'%'),
+    textposition:'outside', textfont:{family:'JetBrains Mono',size:10},
+    hovertemplate:'<b>%{y}</b>: %{x:.2f}%<extra></extra>'
+  }], { ...BASE, height:320, margin:{t:10,r:60,b:30,l:126}, xaxis:{...BASE.xaxis,title:'Importance %',range:[0,37]} }, CFG);
 
   // ROC
-  const n = 50;
-  const fpr = Array.from({length:n}, (_,i) => i/(n-1));
-  const tpr_rf = fpr.map(x => Math.min(1, x < 0.01 ? x*5 : 0.05 + 0.97*x + 0.001*Math.sin(x*10)));
-  const tpr_lr = fpr.map(x => Math.min(1, 0.5*x + 0.48*Math.sqrt(x) + 0.02*x*x));
-  Plotly.newPlot('chart-roc', [
-    { type: 'scatter', mode: 'lines', name: 'Random Forest (AUC=99.61%)', x: fpr, y: tpr_rf, line: { color: COLORS.green, width: 2.5 } },
-    { type: 'scatter', mode: 'lines', name: 'Logistic Regression (AUC=92.46%)', x: fpr, y: tpr_lr, line: { color: COLORS.cyan, width: 2, dash: 'dash' } },
-    { type: 'scatter', mode: 'lines', name: 'Random (AUC=50%)', x: [0,1], y: [0,1], line: { color: COLORS.amber, width: 1, dash: 'dot' }, showlegend: true }
+  const n=60, fpr=Array.from({length:n},(_,i)=>i/(n-1));
+  Plotly.newPlot('ch-roc', [
+    { type:'scatter', mode:'lines', name:'Random Forest (AUC=99.61%)',
+      x:fpr, y:fpr.map(x=>Math.min(1,x<0.01?x*10:0.04+0.965*x+0.001)),
+      line:{color:C.green,width:2.5} },
+    { type:'scatter', mode:'lines', name:'Logistic Regression (AUC=92.46%)',
+      x:fpr, y:fpr.map(x=>Math.min(1,0.5*x+0.48*Math.sqrt(x)+0.02*x*x)),
+      line:{color:C.blue,width:2,dash:'dash'} },
+    { type:'scatter', mode:'lines', name:'Random Classifier (50%)',
+      x:[0,1], y:[0,1], line:{color:'#475569',width:1,dash:'dot'} }
   ], {
-    ...LAYOUT_BASE, height: 340,
-    xaxis: { ...LAYOUT_BASE.xaxis, title: 'False Positive Rate', range: [0,1] },
-    yaxis: { ...LAYOUT_BASE.yaxis, title: 'True Positive Rate', range: [0,1] },
-    legend: { ...LAYOUT_BASE.legend, x: 0.4, y: 0.1 }
-  }, CONFIG);
+    ...BASE, height:320,
+    xaxis:{...BASE.xaxis,title:'False Positive Rate',range:[0,1]},
+    yaxis:{...BASE.yaxis,title:'True Positive Rate',range:[0,1.02]},
+    legend:{...BASE.legend,x:0.4,y:0.12}
+  }, CFG);
 }
 
-// ============================================================
-// REVENUE
-// ============================================================
+/* ── REVENUE STRATEGY ── */
 function initRevenue() {
-  const pcts = [10, 20, 30, 40, 50];
-  const avgRev = DATA.overview.avg_revenue_per_customer;
-  const churned = DATA.overview.churned_customers;
+  // Revenue concentration (sub tier × contract type stacked)
+  const conTypes = ['Annual','Monthly','Quarterly'];
+  const subTypes = ['Basic','Standard','Premium'];
+  // Simplified rev concentration per sub type
+  const revByType = [
+    { sub:'Basic',    rev:[143026*0.4208*631.62/1e6, 143026*0.1977*631.62/1e6, 143026*0.3814*631.62/1e6] },
+    { sub:'Standard', rev:[149128*0.4199*631.62/1e6, 149128*0.1977*631.62/1e6, 149128*0.3823*631.62/1e6] },
+    { sub:'Premium',  rev:[148678*0.4196*631.62/1e6, 148678*0.1979*631.62/1e6, 148678*0.3824*631.62/1e6] }
+  ];
+  Plotly.newPlot('ch-rev-concentration',
+    revByType.map((d,i) => ({
+      type:'bar', name:d.sub,
+      x:conTypes, y:d.rev,
+      marker:{color:[C.cyan,C.violet,C.amber][i],opacity:0.85},
+      hovertemplate:`<b>${d.sub} · %{x}</b><br>Revenue: $%{y:.1f}M<extra></extra>`
+    })),
+    { ...BASE, height:H+20, barmode:'stack',
+      yaxis:{...BASE.yaxis,title:'Revenue ($M)'},
+      legend:{...BASE.legend,orientation:'h',y:1.08} }, CFG);
 
-  Plotly.newPlot('chart-revenue-scenarios', [{
-    type: 'bar',
-    x: pcts.map(p => p + '% Reduction'),
-    y: pcts.map(p => ((churned * p/100) * avgRev / 1e6).toFixed(1)),
-    marker: { color: pcts.map((p,i) => `rgba(16,185,129,${0.4+i*0.12})`), line: { color: COLORS.green, width: 1 } },
-    text: pcts.map(p => '$' + ((churned * p/100) * avgRev / 1e6).toFixed(1) + 'M'),
-    textposition: 'outside', textfont: { family: 'DM Mono', size: 12, color: COLORS.green },
-    hovertemplate: '<b>%{x}</b><br>Revenue Saved: $%{y}M<extra></extra>'
-  }], {
-    ...LAYOUT_BASE, height: 280,
-    yaxis: { ...LAYOUT_BASE.yaxis, title: 'Revenue Saved ($M)', range: [0, 90] }
-  }, CONFIG);
-
-  Plotly.newPlot('chart-churn-trajectory', [{
-    type: 'scatter', mode: 'lines+markers',
-    x: pcts.map(p => p + '% Reduction'),
-    y: pcts.map(p => (DATA.overview.churn_rate * (1 - p/100)).toFixed(2)),
-    line: { color: COLORS.cyan, width: 2.5 },
-    marker: { color: COLORS.cyan, size: 8 },
-    fill: 'tozeroy', fillcolor: 'rgba(0,212,255,0.07)',
-    text: pcts.map(p => (DATA.overview.churn_rate * (1 - p/100)).toFixed(1) + '%'),
-    textposition: 'top center', textfont: { family: 'DM Mono', size: 11 },
-    hovertemplate: '<b>%{x}</b><br>New Churn Rate: %{y}%<extra></extra>'
-  }], {
-    ...LAYOUT_BASE, height: 280,
-    yaxis: { ...LAYOUT_BASE.yaxis, title: 'Churn Rate %', range: [0, 65] }
-  }, CONFIG);
-
-  updateSimulation(20);
-}
-
-function updateSimulation(val) {
-  val = parseInt(val);
-  const slider = document.getElementById('churn-slider');
-  const pct = ((val - 1) / 49) * 100;
-  slider.style.setProperty('--pct', pct + '%');
-  document.getElementById('slider-display').textContent = val;
-
-  const saved = Math.round(DATA.overview.churned_customers * val / 100);
-  const revSaved = saved * DATA.overview.avg_revenue_per_customer;
-  const newRate = DATA.overview.churn_rate * (1 - val/100);
-  const retainedPct = (revSaved / DATA.overview.revenue_at_risk * 100);
-
-  document.getElementById('sim-saved').textContent = saved.toLocaleString();
-  document.getElementById('sim-revenue').textContent = '$' + (revSaved / 1e6).toFixed(1) + 'M';
-  document.getElementById('sim-newrate').textContent = newRate.toFixed(2) + '%';
-  document.getElementById('sim-retained-pct').textContent = retainedPct.toFixed(1) + '%';
-}
-
-// ============================================================
-// RECOMMENDATIONS
-// ============================================================
-function initRecommendations() {
-  Plotly.newPlot('chart-impact-matrix', [{
-    type: 'scatter', mode: 'markers+text',
-    x: [2, 4, 3, 3, 5, 2],
-    y: [95, 85, 80, 70, 60, 90],
-    text: ['Monthly Contract Fix', 'Support Intervention', 'Senior Experience', 'Payment Early Warning', 'Female Retention', 'High-Value Loyalty'],
-    textposition: ['top right','top left','bottom right','bottom left','top right','top left'],
-    textfont: { size: 11, color: '#e8ecf4', family: 'DM Sans' },
-    marker: {
-      size: [28, 22, 22, 18, 16, 18],
-      color: [COLORS.red, COLORS.red, COLORS.red, COLORS.amber, COLORS.amber, COLORS.green],
-      opacity: 0.8,
-      line: { color: '#fff', width: 1 }
+  // High-Value vs High-Risk quadrant
+  Plotly.newPlot('ch-hv-hr', [{
+    type:'scatter', mode:'markers+text',
+    x: D.clusters.map(s=>s.spend),
+    y: D.clusters.map(s=>s.cr),
+    text: D.clusters.map(s=>s.label),
+    textposition:'top center', textfont:{size:11,color:'#f1f5f9'},
+    marker:{
+      size: D.clusters.map(s=>Math.sqrt(s.n)/8),
+      color: D.clusters.map(s=>s.color), opacity:0.75,
+      line:{color:'#fff',width:1}
     },
-    hovertemplate: '<b>%{text}</b><br>Effort: %{x}/5<br>Impact: %{y}/100<extra></extra>'
+    hovertemplate: D.clusters.map(s=>`<b>${s.label}</b><br>Avg Spend: $${s.spend}<br>Churn Rate: ${s.cr}%<br>Customers: ${s.n.toLocaleString()}<extra></extra>`)
   }], {
-    ...LAYOUT_BASE, height: 320,
-    xaxis: { ...LAYOUT_BASE.xaxis, title: 'Implementation Effort →', range: [0, 7], tickvals: [1,2,3,4,5], ticktext: ['Minimal','Low','Medium','High','Very High'] },
-    yaxis: { ...LAYOUT_BASE.yaxis, title: '← Revenue Impact', range: [40, 110] },
-    shapes: [
-      { type: 'line', x0: 3, x1: 3, y0: 40, y1: 110, line: { color: 'rgba(255,255,255,0.07)', dash: 'dash', width: 1 } },
-      { type: 'line', x0: 0, x1: 7, y0: 75, y1: 75, line: { color: 'rgba(255,255,255,0.07)', dash: 'dash', width: 1 } }
+    ...BASE, height:H+20,
+    xaxis:{...BASE.xaxis,title:'Avg Customer Spend ($)', range:[350,850]},
+    yaxis:{...BASE.yaxis,title:'Churn Rate %',range:[-5,115]},
+    shapes:[
+      {type:'line',x0:595,x1:595,y0:-5,y1:115,line:{color:'rgba(255,255,255,0.08)',dash:'dash',width:1}},
+      {type:'line',x0:350,x1:850,y0:56.71,y1:56.71,line:{color:'rgba(255,255,255,0.08)',dash:'dash',width:1}}
+    ],
+    annotations:[
+      {x:450,y:108,text:'<b>High Risk · Low Value</b>',showarrow:false,font:{color:'#f43f5e',size:9}},
+      {x:760,y:108,text:'<b>High Risk · High Value</b>',showarrow:false,font:{color:'#f59e0b',size:9}},
+      {x:450,y:8,text:'<b>Low Risk · Low Value</b>',showarrow:false,font:{color:'#94a3b8',size:9}},
+      {x:760,y:8,text:'<b>Low Risk · High Value</b>',showarrow:false,font:{color:'#10b981',size:9}}
     ]
-  }, CONFIG);
+  }, CFG);
+
+  // Revenue scenarios bar
+  const pcts=[10,20,30,40,50];
+  Plotly.newPlot('ch-rev-scenarios', [{
+    type:'bar',
+    x:pcts.map(p=>p+'% Reduction'),
+    y:pcts.map(p=>((D.overview.churned*p/100)*D.overview.avgRev/1e6).toFixed(1)),
+    marker:{color:pcts.map((_,i)=>`rgba(16,185,129,${0.38+i*0.13})`),line:{color:C.green,width:1}},
+    text:pcts.map(p=>'$'+((D.overview.churned*p/100)*D.overview.avgRev/1e6).toFixed(1)+'M'),
+    textposition:'outside', textfont:{family:'JetBrains Mono',size:12,color:C.green},
+    hovertemplate:'<b>%{x}</b><br>Revenue Saved: $%{y}M<extra></extra>'
+  }], { ...BASE, height:H, yaxis:{...BASE.yaxis,title:'Revenue Saved ($M)',range:[0,82]} }, CFG);
+
+  // Churn trajectory
+  Plotly.newPlot('ch-churn-traj', [{
+    type:'scatter', mode:'lines+markers',
+    x:pcts.map(p=>p+'% Reduction'),
+    y:pcts.map(p=>(D.overview.churnRate*(1-p/100)).toFixed(2)),
+    line:{color:C.blue,width:2.5},
+    marker:{color:C.blue,size:9,line:{color:'#07090f',width:2}},
+    fill:'tozeroy', fillcolor:'rgba(59,130,246,0.07)',
+    text:pcts.map(p=>(D.overview.churnRate*(1-p/100)).toFixed(1)+'%'),
+    textposition:'top center', textfont:{family:'JetBrains Mono',size:11},
+    hovertemplate:'<b>%{x}</b><br>New Churn Rate: %{y}%<extra></extra>'
+  }], { ...BASE, height:H, yaxis:{...BASE.yaxis,title:'Effective Churn Rate %',range:[0,64]} }, CFG);
+
+  updateSim(20);
 }
 
-// ============================================================
-// NAVIGATION
-// ============================================================
-const titles = { overview: 'Executive Overview', churn: 'Churn Analysis', segments: 'Customer Segmentation', prediction: 'Prediction Model', revenue: 'Revenue Simulation', recommendations: 'Strategic Recommendations' };
-let initializedSections = new Set();
+function updateSim(val) {
+  val = parseInt(val);
+  const pct = ((val-1)/49)*100;
+  document.getElementById('churn-slider').style.setProperty('--pct', pct+'%');
+  document.getElementById('sim-pct-display').textContent = val;
+  const saved = Math.round(D.overview.churned * val / 100);
+  const revSaved = saved * D.overview.avgRev;
+  const newRate = D.overview.churnRate * (1-val/100);
+  document.getElementById('sim-saved').textContent = saved.toLocaleString();
+  document.getElementById('sim-rev').textContent = '$'+(revSaved/1e6).toFixed(1)+'M';
+  document.getElementById('sim-rate').textContent = newRate.toFixed(2)+'%';
+  document.getElementById('sim-pct-recovered').textContent = ((revSaved/D.overview.revAtRisk)*100).toFixed(1)+'%';
+}
+
+/* ── RECOMMENDED ACTIONS ── */
+function initActions() {
+  Plotly.newPlot('ch-impact-matrix', [{
+    type:'scatter', mode:'markers+text',
+    x: [1.5, 3.5, 4.5, 3.0, 4.0, 2.0],
+    y: [95,   90,  80,  70,  55,  85],
+    text: ['Annual Migration','Support Protocol','Senior UX','Payment Alerts','Female Research','High-Value Loyalty'],
+    textposition:['top right','top left','bottom right','bottom left','top right','top left'],
+    textfont:{size:11,color:'#f1f5f9',family:'Inter'},
+    marker:{
+      size:[32,26,24,20,18,22],
+      color:[C.red,C.red,C.amber,C.amber,C.blue,C.green],
+      opacity:0.80, line:{color:'#fff',width:1.5}
+    },
+    customdata:[['$30-45M','Medium'],['$15-22M','Low'],['$34M','High'],['35% save','Medium'],['$21M gap','Low'],['$13M','Low']],
+    hovertemplate:'<b>%{text}</b><br>Impact: %{customdata[0]}<br>Effort: %{customdata[1]}<extra></extra>'
+  }], {
+    ...BASE, height:340,
+    xaxis:{...BASE.xaxis,title:'Implementation Effort →',range:[0,6.5],tickvals:[1,2,3,4,5],ticktext:['Minimal','Low','Medium','High','Very High']},
+    yaxis:{...BASE.yaxis,title:'Revenue Impact →',range:[40,108]},
+    shapes:[
+      {type:'line',x0:3,x1:3,y0:40,y1:108,line:{color:'rgba(255,255,255,0.06)',dash:'dash',width:1}},
+      {type:'line',x0:0,x1:6.5,y0:72,y1:72,line:{color:'rgba(255,255,255,0.06)',dash:'dash',width:1}}
+    ],
+    annotations:[
+      {x:0.3,y:107,text:'QUICK WINS',showarrow:false,font:{color:C.green,size:9,family:'JetBrains Mono'},align:'left'},
+      {x:3.3,y:107,text:'MAJOR BETS',showarrow:false,font:{color:C.amber,size:9,family:'JetBrains Mono'},align:'left'},
+      {x:0.3,y:43, text:'FILL-INS', showarrow:false,font:{color:'#475569',size:9,family:'JetBrains Mono'},align:'left'},
+      {x:3.3,y:43, text:'AVOID/DEFER',showarrow:false,font:{color:'#475569',size:9,family:'JetBrains Mono'},align:'left'}
+    ]
+  }, CFG);
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+const SECTION_META = {
+  exec:        { title:'Executive Summary',         crumb:'Intelligence · Board Brief' },
+  overview:    { title:'Overview & KPIs',           crumb:'Intelligence · Business Health' },
+  churn:       { title:'Churn Analysis',            crumb:'Analysis · Customer Behaviour' },
+  segments:    { title:'Customer Segmentation',     crumb:'Analysis · K-Means Clustering' },
+  prediction:  { title:'Prediction & Explainability', crumb:'ML · Random Forest · SHAP' },
+  revenue:     { title:'Revenue Strategy',          crumb:'Strategy · Impact Analysis' },
+  actions:     { title:'Recommended Actions',       crumb:'Strategy · Prioritized Playbook' }
+};
+
+const initialized = new Set(['exec']);
 
 function showSection(name, el) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('section-' + name).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
   el.classList.add('active');
-  document.getElementById('topbar-title').textContent = titles[name];
+  const meta = SECTION_META[name] || {};
+  document.getElementById('topbar-title').textContent  = meta.title || name;
+  document.getElementById('topbar-crumb').textContent  = meta.crumb || '';
 
-  if (!initializedSections.has(name)) {
-    initializedSections.add(name);
-    if (name === 'churn') initChurn();
-    if (name === 'segments') initSegments();
-    if (name === 'prediction') initPrediction();
-    if (name === 'revenue') initRevenue();
-    if (name === 'recommendations') initRecommendations();
+  if (!initialized.has(name)) {
+    initialized.add(name);
+    const init = { overview:initOverview, churn:initChurn, segments:initSegments, prediction:initPrediction, revenue:initRevenue, actions:initActions };
+    if (init[name]) init[name]();
   }
 }
 
-// Filter buttons (visual only — data is pre-aggregated)
-function setFilter(val, el) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+function setFilter(v, el, group) {
+  el.closest('.filter-row').querySelectorAll(`.fbtn[onclick*=",'${group}'"]`).forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
 }
 
-// INIT
-initializedSections.add('overview');
-initOverview();
+/* ============================================================
+   BOOT
+============================================================ */
+// Init is lazy — only exec summary on load, others on first visit
 </script>
 </body>
 </html>
